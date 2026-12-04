@@ -128,6 +128,12 @@ TARGETS=(
   "shiba-BP3A.250905.014"   # Pixel 8
   "shiba-BP4A.251205.006"   # Pixel 8
   "shiba-CP1A.260305.018"   # Pixel 8
+  "lynx-BP1A.250305.019"   # Pixel 7a
+  "lynx-BP1A.250405.007.B1"   # Pixel 7a
+  "lynx-BP2A.250705.008"   # Pixel 7a
+  "lynx-BP3A.250905.014"   # Pixel 7a
+  "lynx-BP4A.260205.001"   # Pixel 7a
+  "lynx-CP1A.260305.018"   # Pixel 7a
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)
