@@ -1537,10 +1537,258 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "tegu-BD4A.240925.111",
+      "codename": "tegu",
+      "kernelRelease": "6.1.99-android14-11-g4981f05faf36-ab12440485",
+      "buildDisplay": "BD4A.240925.111",
+      "exploitAsset": "exploits/tegu-BD4A.240925.111.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BD4A.250405.003",
+      "codename": "tegu",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BD4A.250405.003",
+      "exploitAsset": "exploits/tegu-BD4A.250405.003.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BD4A.250505.003",
+      "codename": "tegu",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BD4A.250505.003",
+      "exploitAsset": "exploits/tegu-BD4A.250405.003.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP2A.250605.031.A2",
+      "codename": "tegu",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250605.031.A2",
+      "exploitAsset": "exploits/tegu-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP2A.250705.008",
+      "codename": "tegu",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250705.008",
+      "exploitAsset": "exploits/tegu-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP2A.250805.005",
+      "codename": "tegu",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250805.005",
+      "exploitAsset": "exploits/tegu-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP3A.250905.014",
+      "codename": "tegu",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.250905.014",
+      "exploitAsset": "exploits/tegu-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP3A.251005.004.A2",
+      "codename": "tegu",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.A2",
+      "exploitAsset": "exploits/tegu-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP3A.251005.004.B1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.B1",
+      "exploitAsset": "exploits/tegu-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP3A.251005.004.A3",
+      "codename": "tegu",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.A3",
+      "exploitAsset": "exploits/tegu-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP3A.251005.004.B2",
+      "codename": "tegu",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.B2",
+      "exploitAsset": "exploits/tegu-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP3A.251105.015",
+      "codename": "tegu",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251105.015",
+      "exploitAsset": "exploits/tegu-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP3A.251105.015.J1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251105.015.J1",
+      "exploitAsset": "exploits/tegu-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.251205.006",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.251205.006.B1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.B1",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.251205.006.C1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.C1",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.251205.006.B3",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.B3",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.251205.006.C2",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.C2",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.251205.006.E1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.E1",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.260105.004.B2",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260105.004.B2",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.260105.004.C2",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260105.004.C2",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.260105.004.E1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260105.004.E1",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.260205.001",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260205.001",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.260205.001.B1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260205.001.B1",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-BP4A.260205.001.C1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260205.001.C1",
+      "exploitAsset": "exploits/tegu-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-CP1A.260305.018",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260305.018",
+      "exploitAsset": "exploits/tegu-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-CP1A.260405.005",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260405.005",
+      "exploitAsset": "exploits/tegu-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-CP1A.260505.005",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005",
+      "exploitAsset": "exploits/tegu-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-CP1A.260505.005.A1",
+      "codename": "tegu",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005.A1",
+      "exploitAsset": "exploits/tegu-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-CP2A.260605.012",
+      "codename": "tegu",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012",
+      "exploitAsset": "exploits/tegu-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "tegu-CP2A.260705.006",
       "codename": "tegu",
-      "kernelRelease": "6.1.157-android14-11",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
       "buildDisplay": "CP2A.260705.006",
+      "exploitAsset": "exploits/tegu-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tegu-CP2A.260805.005",
+      "codename": "tegu",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260805.005",
       "exploitAsset": "exploits/tegu-CP2A.260705.006.so",
       "kmi": "android14-6.1"
     },
@@ -1950,6 +2198,14 @@
       "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
       "buildDisplay": "CP2A.260805.005.A1",
       "exploitAsset": "exploits/caiman-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "caiman-BP2A.250705.008",
+      "codename": "caiman",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250705.008",
+      "exploitAsset": "exploits/caiman-BP2A.250805.005.so",
       "kmi": "android14-6.1"
     },
     {
