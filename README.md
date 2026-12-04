@@ -60,7 +60,7 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
 | **Pixel 7**           | `panther`  | 15 builds on 6.1, `BP1A.250305.019` → `CP2A.260805.005` ([matrix](#pixel-7-panther--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 6a**          | `bluejay`  | 14 builds, all on 6.1, `BP2A.250705.008` → `CP2A.260805.005` ([matrix](#pixel-6a-bluejay--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 6**           | `oriole`   | 16 builds on 6.1, `BP1A.250305.019` → `CP3A.261005.002.A2` ([matrix](#pixel-6-oriole--build-matrix)) | `android14-6.1` | ✅      |
-| **Pixel 6 Pro**       | `raven`    | `CP2A.260705.006` | `android14-6.1` | ✅      |
+| **Pixel 6 Pro**       | `raven`    | 16 builds on 6.1, `BP1A.250305.019` → `CP3A.261005.002.A2` ([matrix](#pixel-6-pro-raven--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel Fold**        | `felix`    | `CP2A.260605.012`<br>`CP2A.260705.006` | `android14-6.1` | ✅      |
 | **Pixel Tablet**      | `tangorpro`| `BP1A.250405.007`<br>`CP2A.260705.006` | `android14-6.1` | ✅      |
 
@@ -1272,6 +1272,111 @@ bluejay only publishes Android 16/17 builds, so the whole list is on kernel 6.1;
 
 
 ### Pixel 6 (`oriole`) — build matrix
+
+The seven 6.1 kernel Images are the same as the Pixel 9 series, already verified. The 71 early builds run kernel 5.10, not supported yet.
+
+
+
+<details>
+<summary>90 builds analysed — 16 supported on kernel 6.1, 3 patched, 71 deferred (kernel 5.10)</summary>
+
+| Build | Kernel | Exploit payload |
+|---|---|---|
+| `SD1A.210817.015.A4` | `5.10.43-android12-9-00002` | ⚠️ analysis failed |
+| `SD1A.210817.019.B1` | `5.10.43-android12-9-00002` | ⚠️ analysis failed |
+| `SD1A.210817.019.C2` | `5.10.43-android12-9-00002` | ⚠️ analysis failed |
+| `SD1A.210817.019.C4` | `5.10.43-android12-9-00002` | ⚠️ analysis failed |
+| `SD1A.210817.036` | `5.10.43-android12-9-00001` | ⚠️ analysis failed |
+| `SD1A.210817.036.A8` | `5.10.43-android12-9-00001` | ⚠️ analysis failed |
+| `SD1A.210817.037` | `5.10.43-android12-9-00001` | ⚠️ analysis failed |
+| `SD1A.210817.037.A1` | `5.10.43-android12-9-00001` | ⚠️ analysis failed |
+| `SQ1D.220105.007` | `5.10.43-android12-9-00005` | ⚠️ analysis failed |
+| `SQ1D.220205.003` | `5.10.43-android12-9-00007` | ⚠️ analysis failed |
+| `SQ1D.220205.004` | `5.10.43-android12-9-00007` | ⚠️ analysis failed |
+| `SP2A.220305.013.A3` | `5.10.66-android12-9-00001` | ⚠️ analysis failed |
+| `SP2A.220405.004` | `5.10.66-android12-9-00001` | ⚠️ analysis failed |
+| `SP2A.220505.002` | `5.10.66-android12-9-00007` | ⚠️ analysis failed |
+| `SQ3A.220605.009.A1` | `5.10.81-android12-9-00071` | ⚠️ analysis failed |
+| `SQ3A.220605.009.B1` | `5.10.81-android12-9-00071` | ⚠️ analysis failed |
+| `SQ3A.220705.001.B1` | `5.10.81-android12-9-00001` | ⚠️ analysis failed |
+| `SQ3A.220705.003` | `5.10.81-android12-9-00001` | ⚠️ analysis failed |
+| `SQ3A.220705.003.A1` | `5.10.81-android12-9-00001` | ⚠️ analysis failed |
+| `SQ3A.220705.003.A3` | `5.10.81-android12-9-00001` | ⚠️ analysis failed |
+| `SQ3A.220705.004.A1` | `5.10.81-android12-9-00001` | ⚠️ analysis failed |
+| `SQ3A.220705.004` | `5.10.81-android12-9-00001` | ⚠️ analysis failed |
+| `SQ3A.220705.001.B2` | `5.10.81-android12-9-00001` | ⚠️ analysis failed |
+| `TP1A.220624.021` | `5.10.107-android13-4-00008` | ⚠️ analysis failed |
+| `TP1A.220905.004` | `5.10.107-android13-4-00008` | ⚠️ analysis failed |
+| `TP1A.220905.004.A1` | `5.10.107-android13-4-00008` | ⚠️ analysis failed |
+| `TP1A.221005.002` | `5.10.107-android13-4-00004` | ⚠️ analysis failed |
+| `TP1A.221105.002` | `5.10.107-android13-4-00004` | ⚠️ analysis failed |
+| `TQ1A.221205.011` | `5.10.107-android13-4-00038` | ⚠️ analysis failed |
+| `TQ1A.230105.002` | `5.10.107-android13-4-00001` | ⚠️ analysis failed |
+| `TQ1A.230205.001.D2` | `5.10.107-android13-4-00020` | ⚠️ analysis failed |
+| `TQ1A.230205.002` | `5.10.107-android13-4-00020` | ⚠️ analysis failed |
+| `TQ2A.230305.008.E1` | `5.10.149-android13-4-00004` | ⚠️ analysis failed |
+| `TQ2A.230305.008.F1` | `5.10.149-android13-4-00004` | ⚠️ analysis failed |
+| `TQ2A.230405.003.E1` | `5.10.149-android13-4-00002` | ✅ static |
+| `TQ2A.230405.003.G1` | `5.10.149-android13-4-00002` | ✅ static |
+| `TQ2A.230505.002` | `5.10.149-android13-4-00003` | ✅ static |
+| `TQ2A.230505.002.G1` | `5.10.149-android13-4-00003` | ✅ static |
+| `TQ3A.230605.010` | `5.10.157-android13-4-00002` | ✅ static |
+| `TQ3A.230605.010.A1` | `5.10.157-android13-4-00002` | ✅ static |
+| `TQ3A.230705.001` | `5.10.157-android13-4-00001` | ✅ static |
+| `TQ3A.230705.001.A1` | `5.10.157-android13-4-00001` | ✅ static |
+| `TQ3A.230805.001` | `5.10.157-android13-4-00003` | ✅ static |
+| `TQ3A.230805.001.A1` | `5.10.157-android13-4-00003` | ✅ static |
+| `TQ3A.230805.001.A2` | `5.10.157-android13-4-00003` | ✅ static |
+| `TQ3A.230901.001` | `5.10.157-android13-4-00003` | ✅ static |
+| `TQ3A.230901.001.C1` | `5.10.157-android13-4-00003` | ✅ static |
+| `TQ3A.230901.001.C2` | `5.10.157-android13-4-00003` | ✅ static |
+| `UP1A.231005.007` | `5.10.157-android13-4-00001` | ✅ static |
+| `UP1A.231005.007.A1` | `5.10.157-android13-4-00001` | ✅ static |
+| `UP1A.231105.003` | `5.10.157-android13-4-00003` | ✅ static |
+| `UP1A.231105.003.A1` | `5.10.157-android13-4-00003` | ✅ static |
+| `UQ1A.231205.015` | `5.10.177-android13-4-00003` | ✅ static |
+| `UQ1A.240105.002` | `5.10.177-android13-4-00003` | ✅ static |
+| `UQ1A.240205.002` | `5.10.177-android13-4-00003` | ✅ static |
+| `AP1A.240305.019.A1` | `5.10.189-android13-4-00012` | ✅ static |
+| `AP1A.240405.002` | `5.10.189-android13-4-00012` | ✅ static |
+| `AP1A.240505.004` | `5.10.189-android13-4-00012` | ✅ static |
+| `AP2A.240605.024` | `5.10.198-android13-4-00047` | ✅ static |
+| `AP2A.240705.004` | `5.10.198-android13-4-00047` | ✅ static |
+| `AP2A.240805.005.F1` | `5.10.198-android13-4-00050` | ✅ static |
+| `AP2A.240905.003.F1` | `5.10.198-android13-4-00050` | ✅ static |
+| `AP3A.241005.015` | `5.10.209-android13-4-00008` | ✅ static |
+| `AP3A.241005.015.A2` | `5.10.209-android13-4-00008` | ✅ static |
+| `AP3A.241105.007` | `5.10.209-android13-4-00011` | ✅ static |
+| `AP4A.241205.013` | `5.10.214-android13-4-00008` | ✅ static |
+| `AP4A.241205.013.A2` | `5.10.214-android13-4-00008` | ✅ static |
+| `AP4A.250105.002` | `5.10.214-android13-4-00008` | ✅ static |
+| `AP4A.250105.002.A1` | `5.10.214-android13-4-00008` | ✅ static |
+| `AP4A.250205.002` | `5.10.214-android13-4-00015` | ✅ static |
+| `AP4A.250205.002.A1` | `5.10.214-android13-4-00015` | ✅ static |
+| `BP1A.250305.019` | `6.1.99-android14-11` | ✅ static |
+| `BP1A.250405.007` | `6.1.99-android14-11` | ✅ static |
+| `BP1A.250505.005` | `6.1.99-android14-11` | ✅ static |
+| `BP2A.250605.031.A2` | `6.1.124-android14-11` | ✅ static |
+| `BP2A.250605.031.A5` | `6.1.124-android14-11` | ✅ static |
+| `BP3A.250905.014` | `6.1.134-android14-11` | ✅ static |
+| `BP4A.251205.006` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260305.018` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260305.018.A1` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260405.003.A1` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260405.005` | `6.1.145-android14-11` | ✅ static |
+| `CP2A.260605.012` | `6.1.157-android14-11` | ✅ static |
+| `CP2A.260605.012.A1` | `6.1.157-android14-11` | ✅ static |
+| `CP2A.260605.012.B1` | `6.1.157-android14-11` | ✅ static |
+| `CP2A.260705.006` | `6.1.157-android14-11` | ✅ device-tested |
+| `CP2A.260705.006.A1` | `6.1.157-android14-11` | ✅ static |
+| `CP3A.260905.009` | `6.1.162-android14-11` | 🚫 PATCHED |
+| `CP3A.261005.002.A1` | `6.1.162-android14-11` | 🚫 PATCHED |
+| `CP3A.261005.002.A2` | `6.1.162-android14-11` | 🚫 PATCHED |
+
+</details>
+
+
+### Pixel 6 Pro (`raven`) — build matrix
 
 The seven 6.1 kernel Images are the same as the Pixel 9 series, already verified. The 71 early builds run kernel 5.10, not supported yet.
 
