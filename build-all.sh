@@ -57,6 +57,18 @@ TARGETS=(
   "grizzly-CD1A.261005.003"    # Pixel 11 Pro (kernel 6.12.69, Oct 2026)
   "cubs-CD1A.260714.001.A9"   # Pixel 11 (kernel 6.12.69)
   "cubs-CD1A.261005.003"      # Pixel 11 (kernel 6.12.69, Oct 2026)
+  "komodo-AD1A.240530.030"   # Pixel 9 Pro XL
+  "komodo-AD1A.240530.047"   # Pixel 9 Pro XL
+  "komodo-AP3A.241005.015"   # Pixel 9 Pro XL
+  "komodo-AP3A.241105.008"   # Pixel 9 Pro XL
+  "komodo-AP4A.241205.013"   # Pixel 9 Pro XL
+  "komodo-AP4A.250205.002"   # Pixel 9 Pro XL
+  "komodo-BP1A.250305.020"   # Pixel 9 Pro XL
+  "komodo-BP1A.250405.007"   # Pixel 9 Pro XL
+  "komodo-BP2A.250705.008"   # Pixel 9 Pro XL
+  "komodo-BP3A.250905.014"   # Pixel 9 Pro XL
+  "komodo-BP4A.251205.006"   # Pixel 9 Pro XL
+  "komodo-CP1A.260305.018"   # Pixel 9 Pro XL
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)
