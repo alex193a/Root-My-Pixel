@@ -15,7 +15,9 @@ import com.alex193a.rootmypixel.domain.model.InstallPhase
 import com.alex193a.rootmypixel.domain.model.InstallUiState
 import com.alex193a.rootmypixel.domain.model.PayloadExecutionError
 import com.alex193a.rootmypixel.domain.model.PayloadReason
+import com.alex193a.rootmypixel.domain.model.PayloadResultError
 import com.alex193a.rootmypixel.domain.model.PayloadResultParser
+import com.alex193a.rootmypixel.domain.model.PayloadRunOutcome
 import com.alex193a.rootmypixel.domain.model.TargetProfile
 import com.alex193a.rootmypixel.domain.model.UnrootWarningUi
 import com.alex193a.rootmypixel.domain.model.VerifiedPayloads
@@ -383,30 +385,42 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 publishLog(logPrefix, finalLog)
             }
 
-            if (exitCode != 0) {
-                return Result.Error(
-                    PayloadExecutionError(
-                        message = app.getString(R.string.error_payload_exit, exitCode, ""),
-                        retryable = true,
-                    ),
-                )
+            var reported: PayloadRunOutcome? = null
+            var parseError: String? = null
+            when (val parsed = PayloadResultParser.parse(finalLog)) {
+                is Result.Success -> reported = parsed.data
+                is Result.Error -> parseError = parsed.error.message
             }
+            val outcome = reported ?: PayloadResultParser.parseSummaryFallback(finalLog)
 
-            val outcome = when (val parsed = PayloadResultParser.parse(finalLog)) {
-                is Result.Success -> parsed.data
-                is Result.Error -> {
-                    if (PayloadResultParser.hasLegacySuccessMarkers(finalLog)) {
-                        return Result.Success(Unit)
-                    }
+            // The payload's own verdict wins over the loader exit code: a failing
+            // exploit names the stage it died at, which is what the user and the
+            // retry policy need. A contradiction (success reported but the loader
+            // failed) fails closed on the exit code, as does a log with no verdict.
+            if (outcome == null || (outcome.success && exitCode != 0)) {
+                if (exitCode != 0) {
                     return Result.Error(
                         PayloadExecutionError(
-                            message = parsed.error.message,
-                            retryable = false,
+                            message = app.getString(R.string.error_payload_exit, exitCode, ""),
+                            retryable = true,
                         ),
                     )
                 }
+                if (PayloadResultParser.hasLegacySuccessMarkers(finalLog)) {
+                    return Result.Success(Unit)
+                }
+                return Result.Error(
+                    PayloadExecutionError(
+                        message = parseError ?: PayloadResultError.MISSING.message,
+                        retryable = false,
+                    ),
+                )
             }
             if (!outcome.success) {
+                appendLog(
+                    "[-] payload reason=${outcome.reason.name} stage=${outcome.stage} " +
+                        "attempts=${outcome.attempts} retryable=${outcome.retryable}",
+                )
                 val message = if (outcome.reason == PayloadReason.ROUTE_DISABLED) {
                     app.getString(R.string.error_route_disabled)
                 } else {
@@ -420,7 +434,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                     ),
                 )
             }
-            if (!PayloadResultParser.hasLegacySuccessMarkers(finalLog)) {
+            if (reported == null && !PayloadResultParser.hasLegacySuccessMarkers(finalLog)) {
                 return Result.Error(
                     PayloadExecutionError(
                         message = app.getString(R.string.error_success_marker),

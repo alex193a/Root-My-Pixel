@@ -11,10 +11,26 @@ enum class PayloadReason {
     CLEANUP_INCOMPLETE,
     UNSAFE_STATE,
     SLIDE_VALUE_INVALID,
+    SLIDE_STAGE_FAILED,
     CFI_STAGE_FAILED,
     RECLAIM_SYSCALL_FAILED,
     NO_OBSERVED_EFFECT,
     UNKNOWN;
+
+    /**
+     * Reasons a fresh run may clear. Missing the slide, the reclaim or the CFI
+     * stage are races, so the user must be able to retry; saturated state and
+     * deterministic gates are not.
+     */
+    val transient: Boolean
+        get() = when (this) {
+            SLIDE_STAGE_FAILED,
+            CFI_STAGE_FAILED,
+            RECLAIM_SYSCALL_FAILED,
+            NO_OBSERVED_EFFECT,
+            -> true
+            else -> false
+        }
 
     companion object {
         fun fromWire(value: String): PayloadReason =
@@ -47,14 +63,72 @@ data class PayloadExecutionError(
 object PayloadResultParser {
     private const val RESULT_PREFIX = "RMP_PAYLOAD_RESULT:v1"
     private const val LEGACY_PREFIX = "RUN_END"
+    private const val SUMMARY_MARKER = "pipe-physrw-summary"
+    private const val ROUTE_MARKER = "main tcp route done="
     private val ansiPattern = Regex("(?:\\u001B|\\uFFFD)?\\[[0-9;]*m")
     private val fieldPattern = Regex("([A-Za-z_]+)=([^\\s]+)")
+    private val stepPattern = Regex("\\bstep=(-?\\d+)")
+    private val attemptPattern = Regex("\\bcalls=(\\d+)")
 
     fun sanitizeForDisplay(raw: String): String = raw.replace(ansiPattern, "")
 
     fun hasLegacySuccessMarkers(raw: String): Boolean {
         val clean = sanitizeForDisplay(raw)
         return clean.contains("done=1") && clean.contains("root=1")
+    }
+
+    /**
+     * Derives an outcome from the plain `pipe-physrw-summary` line that every
+     * payload build prints ("... done=<0|1> root=<0|1> kaslr=<0|1> ...").
+     *
+     * Payload builds that predate [RESULT_PREFIX] report nothing structured, so
+     * without this fallback every genuine failure surfaces as
+     * [PayloadResultError.MISSING] and the user loses the retry affordance even
+     * though the exploit merely lost a race.
+     *
+     * Returns null when the summary line is absent, so callers keep their
+     * fail-closed behaviour for logs that carry no verdict at all.
+     */
+    fun parseSummaryFallback(raw: String): PayloadRunOutcome? {
+        val clean = sanitizeForDisplay(raw)
+        val lines = clean.lineSequence().map(String::trim).toList()
+        val summaryLine = lines.lastOrNull { it.contains(SUMMARY_MARKER) } ?: return null
+        val fields = fieldPattern.findAll(summaryLine).associate { match ->
+            match.groupValues[1] to match.groupValues[2]
+        }
+        val stageDone = parseBoolean(fields["done"]) ?: return null
+        val rootDone = parseBoolean(fields["root"]) ?: return null
+        val kaslrDone = parseBoolean(fields["kaslr"])
+        val success = stageDone && rootDone
+        val routeLine = lines.lastOrNull { it.contains(ROUTE_MARKER) }
+        val step = routeLine?.let { stepPattern.find(it)?.groupValues?.get(1) }
+        val attempts = routeLine
+            ?.let { attemptPattern.find(it)?.groupValues?.get(1)?.toIntOrNull() }
+            ?: 0
+
+        val reason = when {
+            success -> PayloadReason.OK
+            kaslrDone == false -> PayloadReason.SLIDE_STAGE_FAILED
+            !stageDone -> PayloadReason.CFI_STAGE_FAILED
+            !rootDone -> PayloadReason.NO_OBSERVED_EFFECT
+            else -> PayloadReason.UNKNOWN
+        }
+        val stage = when {
+            success -> "done"
+            kaslrDone == false -> "slide"
+            !stageDone && step != null -> "cfi-step$step"
+            !stageDone -> "cfi"
+            else -> "root"
+        }
+        return PayloadRunOutcome(
+            runId = fields["pid"] ?: "unknown",
+            success = success,
+            retryable = reason.transient,
+            reason = reason,
+            stage = stage,
+            attempts = attempts,
+            cleanup = if (success) "complete" else "not_needed",
+        )
     }
 
     fun parse(raw: String): Result<PayloadRunOutcome, PayloadResultError> {
@@ -110,7 +184,7 @@ object PayloadResultParser {
             ?: return Result.Error(PayloadResultError.MALFORMED)
         val cleanup = fields[if (legacy) "cleanup_state" else "cleanup"]
             ?: return Result.Error(PayloadResultError.MALFORMED)
-        val retryable = wireRetryable && reason == PayloadReason.OK
+        val retryable = wireRetryable && reason.transient
         return Result.Success(
             PayloadRunOutcome(
                 runId = runId,
