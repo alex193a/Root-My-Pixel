@@ -38,7 +38,7 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
 
 | Device                | Codename   | Supported Builds   | Kernel KMI      | Tested |
 |:----------------------|:-----------|:------------------|:----------------|:--------|
-| **Pixel 11**          | `cubs`     | `CD1A.260618.001.C2` | `android16-6.12`| ✅      |
+| **Pixel 11**          | `cubs`     | 6 builds, `CD1A.260618.001.A7` → `CD1A.261005.003.B1` ([matrix](#pixel-11-cubs--build-matrix)) | `android16-6.12`| ✅      |
 | **Pixel 11 Pro**      | `grizzly`  | `CD1A.260618.001.C2` | `android16-6.12`| ✅      |
 | **Pixel 11 Pro XL**   | `kodiak`   | `CD1A.260618.001.C2` | `android16-6.12`| ✅      |
 | **Pixel 11 Pro Fold** | `yogi`     | `CD1A.260618.001.C3` | `android16-6.12`| ✅      |
@@ -310,6 +310,31 @@ as the mustang matrix above.
 | `CP3A.261005.005` | `6.1.162-android14-11` | 🚫 PATCHED |
 | `CP4A.261105.040.A1` | `6.1.172-android14-11` | 🚫 PATCHED |
 | `CP4A.261205.008.B4` | `6.1.172-android14-11` | 🚫 PATCHED |
+
+</details>
+
+
+### Pixel 11 (`cubs`) — build matrix
+
+Same analysis and rules as the mustang matrix above, on the `android16-6.12`
+KMI. Struct layouts for the new kernels were verified from the BTF embedded in
+the Image (no CI vmlinux is published for those builds).
+
+<details>
+<summary>10 builds analysed — 6 supported, 4 patched</summary>
+
+| Build | Kernel | Exploit payload |
+|---|---|---|
+| `CD1A.260618.001.A7` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.260618.001.C2` | `6.12.69-android16-6` | ✅ device-tested |
+| `CD1A.260714.001.A9` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.260905.001.B1` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.261005.003` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.261005.003.B1` | `6.12.69-android16-6` | ✅ static |
+| `CP4A.261105.040.B2` | `6.12.81-android16-6` | 🚫 PATCHED |
+| `CP4A.261105.040.D1` | `6.12.81-android16-6` | 🚫 PATCHED |
+| `CP4A.261205.008.A2` | `6.12.81-android16-6` | 🚫 PATCHED |
+| `CP4A.261205.008.B2` | `6.12.81-android16-6` | 🚫 PATCHED |
 
 </details>
 
