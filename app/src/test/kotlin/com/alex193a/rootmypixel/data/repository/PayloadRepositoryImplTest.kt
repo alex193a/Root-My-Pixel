@@ -129,4 +129,74 @@ class PayloadRepositoryImplTest {
         assertTrue(result is Result.Error)
         assertTrue((result as Result.Error).error is PayloadError.UnsupportedError)
     }
+
+    private fun repositoryWith(profiles: List<BundledProfileDto>): PayloadRepositoryImpl {
+        val tempDir = File(System.getProperty("java.io.tmpdir"), "rootmypixel_test_shared")
+        return PayloadRepositoryImpl(FakeLocalDataSource(profiles), tempDir)
+    }
+
+    private fun mustangProfile(
+        build: String,
+        kernelRelease: String,
+        asset: String = "exploits/mustang-$build.so",
+    ) = BundledProfileDto(
+        profileId = "mustang-$build",
+        codename = "mustang",
+        kernelRelease = kernelRelease,
+        buildDisplay = build,
+        exploitAsset = asset,
+        kmi = "android15-6.6",
+    )
+
+    @Test
+    fun resolveTarget_prefersMatchingBuildDisplayAmongSharedKernel() = runBlocking {
+        val shared = "6.6.118-android15-8-g53e6e091166e-ab15266607-4k"
+        val repo = repositoryWith(
+            listOf(
+                mustangProfile("CP2A.260605.012", shared),
+                mustangProfile("CP2A.260705.006", shared),
+            )
+        )
+        val snapshot = DeviceSnapshot(
+            kernelRelease = shared,
+            kernelVersion = "Linux version $shared",
+            buildDisplay = "CP2A.260705.006",
+            sdkVersion = 36,
+            abi = "arm64-v8a",
+            pageSize = 4096,
+            model = "Pixel 10 Pro XL",
+            device = "mustang",
+        )
+
+        val result = repo.resolveTarget(snapshot)
+        assertTrue(result is Result.Success)
+        assertEquals("mustang-CP2A.260705.006", (result as Result.Success).data.profileId)
+    }
+
+    @Test
+    fun resolveTarget_prefersMostSpecificKernelRelease() = runBlocking {
+        val prefix = "6.6.118-android15-8"
+        val full = "6.6.118-android15-8-g1831c2a45d9b-ab15739706-4k"
+        val repo = repositoryWith(
+            listOf(
+                // legacy prefix entry listed first: must not win over the exact one
+                mustangProfile("CP2A.260705.006", prefix),
+                mustangProfile("CP2A.260805.005", full),
+            )
+        )
+        val snapshot = DeviceSnapshot(
+            kernelRelease = full,
+            kernelVersion = "Linux version $full",
+            buildDisplay = "UNKNOWN.BUILD",
+            sdkVersion = 36,
+            abi = "arm64-v8a",
+            pageSize = 4096,
+            model = "Pixel 10 Pro XL",
+            device = "mustang",
+        )
+
+        val result = repo.resolveTarget(snapshot)
+        assertTrue(result is Result.Success)
+        assertEquals("mustang-CP2A.260805.005", (result as Result.Success).data.profileId)
+    }
 }
