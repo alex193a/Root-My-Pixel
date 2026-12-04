@@ -1193,10 +1193,426 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "tokay-AD1A.240530.030",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-gcd90bfddbeaa-ab11918640",
+      "buildDisplay": "AD1A.240530.030",
+      "exploitAsset": "exploits/tokay-AD1A.240530.030.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AD1A.240530.030.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-gcd90bfddbeaa-ab11918640",
+      "buildDisplay": "AD1A.240530.030.A1",
+      "exploitAsset": "exploits/tokay-AD1A.240530.030.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AD1A.240530.030.A2",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-gcd90bfddbeaa-ab11918640",
+      "buildDisplay": "AD1A.240530.030.A2",
+      "exploitAsset": "exploits/tokay-AD1A.240530.030.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AD1A.240530.030.B1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-gcd90bfddbeaa-ab11918640",
+      "buildDisplay": "AD1A.240530.030.B1",
+      "exploitAsset": "exploits/tokay-AD1A.240530.030.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AD1A.240530.047",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-ga9c2920233e0-ab12039621",
+      "buildDisplay": "AD1A.240530.047",
+      "exploitAsset": "exploits/tokay-AD1A.240905.004.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AD1A.240905.004",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-ga9c2920233e0-ab12039621",
+      "buildDisplay": "AD1A.240905.004",
+      "exploitAsset": "exploits/tokay-AD1A.240905.004.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP3A.241005.015",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-g48b922851ac5-ab12039954",
+      "buildDisplay": "AP3A.241005.015",
+      "exploitAsset": "exploits/tokay-AP3A.241005.015.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP3A.241005.015.A2",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-g48b922851ac5-ab12039954",
+      "buildDisplay": "AP3A.241005.015.A2",
+      "exploitAsset": "exploits/tokay-AP3A.241005.015.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP3A.241105.008",
+      "codename": "tokay",
+      "kernelRelease": "6.1.75-android14-11-gcfe3ac7a3f39-ab12324569",
+      "buildDisplay": "AP3A.241105.008",
+      "exploitAsset": "exploits/tokay-AP3A.241105.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.241205.013",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-g5c500deec3a7-ab12418271",
+      "buildDisplay": "AP4A.241205.013",
+      "exploitAsset": "exploits/tokay-AP4A.241205.013.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.241205.013.B1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-g5c500deec3a7-ab12418271",
+      "buildDisplay": "AP4A.241205.013.B1",
+      "exploitAsset": "exploits/tokay-AP4A.241205.013.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.241205.013.C1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-g5c500deec3a7-ab12418271",
+      "buildDisplay": "AP4A.241205.013.C1",
+      "exploitAsset": "exploits/tokay-AP4A.241205.013.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.250105.002",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-g5c500deec3a7-ab12418271",
+      "buildDisplay": "AP4A.250105.002",
+      "exploitAsset": "exploits/tokay-AP4A.241205.013.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.250105.002.B1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-g5c500deec3a7-ab12418271",
+      "buildDisplay": "AP4A.250105.002.B1",
+      "exploitAsset": "exploits/tokay-AP4A.241205.013.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.250105.002.C1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-g5c500deec3a7-ab12418271",
+      "buildDisplay": "AP4A.250105.002.C1",
+      "exploitAsset": "exploits/tokay-AP4A.241205.013.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.250205.002",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-gf4b0d69fdf34-ab12786779",
+      "buildDisplay": "AP4A.250205.002",
+      "exploitAsset": "exploits/tokay-AP4A.250205.002.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.250205.002.B2",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-gf4b0d69fdf34-ab12786779",
+      "buildDisplay": "AP4A.250205.002.B2",
+      "exploitAsset": "exploits/tokay-AP4A.250205.002.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-AP4A.250205.002.C1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.84-android14-11-gf4b0d69fdf34-ab12786779",
+      "buildDisplay": "AP4A.250205.002.C1",
+      "exploitAsset": "exploits/tokay-AP4A.250205.002.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250305.020",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd6f926cfde54-ab12786694",
+      "buildDisplay": "BP1A.250305.020",
+      "exploitAsset": "exploits/tokay-BP1A.250305.020.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250305.020.A2",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd6f926cfde54-ab12786694",
+      "buildDisplay": "BP1A.250305.020.A2",
+      "exploitAsset": "exploits/tokay-BP1A.250305.020.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250405.007",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250405.007",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250405.007.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250405.007.A1",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250405.007.C1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250405.007.C1",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250405.007.D1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250405.007.D1",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250505.005",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250505.005",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250505.005.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250505.005.A1",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250505.005.C1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250505.005.C1",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP1A.250505.005.D1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250505.005.D1",
+      "exploitAsset": "exploits/tokay-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP2A.250605.031.A2",
+      "codename": "tokay",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250605.031.A2",
+      "exploitAsset": "exploits/tokay-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP2A.250705.008",
+      "codename": "tokay",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250705.008",
+      "exploitAsset": "exploits/tokay-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP2A.250805.005",
+      "codename": "tokay",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250805.005",
+      "exploitAsset": "exploits/tokay-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP3A.250905.014",
+      "codename": "tokay",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.250905.014",
+      "exploitAsset": "exploits/tokay-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP3A.251005.004.B1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.B1",
+      "exploitAsset": "exploits/tokay-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP3A.251005.004.B3",
+      "codename": "tokay",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.B3",
+      "exploitAsset": "exploits/tokay-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP3A.251105.015",
+      "codename": "tokay",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251105.015",
+      "exploitAsset": "exploits/tokay-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.251205.006",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.251205.006.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.A1",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.251205.006.A4",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.A4",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.251205.006.E1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.E1",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.260105.004.A2",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260105.004.A2",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.260105.004.E1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260105.004.E1",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.260205.002",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260205.002",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-BP4A.260205.002.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260205.002.A1",
+      "exploitAsset": "exploits/tokay-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP1A.260305.018",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260305.018",
+      "exploitAsset": "exploits/tokay-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP1A.260405.005",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260405.005",
+      "exploitAsset": "exploits/tokay-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP1A.260505.005",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005",
+      "exploitAsset": "exploits/tokay-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP1A.260505.005.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005.A1",
+      "exploitAsset": "exploits/tokay-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP2A.260605.012",
+      "codename": "tokay",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012",
+      "exploitAsset": "exploits/tokay-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP2A.260605.012.C1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012.C1",
+      "exploitAsset": "exploits/tokay-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "tokay-CP2A.260705.006",
       "codename": "tokay",
-      "kernelRelease": "6.1.157-android14-11",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
       "buildDisplay": "CP2A.260705.006",
+      "exploitAsset": "exploits/tokay-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP2A.260705.006.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260705.006.A1",
+      "exploitAsset": "exploits/tokay-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP2A.260805.005",
+      "codename": "tokay",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260805.005",
+      "exploitAsset": "exploits/tokay-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tokay-CP2A.260805.005.A1",
+      "codename": "tokay",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260805.005.A1",
       "exploitAsset": "exploits/tokay-CP2A.260705.006.so",
       "kmi": "android14-6.1"
     },
@@ -1726,14 +2142,6 @@
       "kernelRelease": "6.1.157-android14-11",
       "buildDisplay": "CP2A.260605.012",
       "exploitAsset": "exploits/felix-CP2A.260605.012.so",
-      "kmi": "android14-6.1"
-    },
-    {
-      "profileId": "tokay-AD1A.240905.004",
-      "codename": "tokay",
-      "kernelRelease": "6.1.75-android14-11",
-      "buildDisplay": "AD1A.240905.004",
-      "exploitAsset": "exploits/tokay-AD1A.240905.004.so",
       "kmi": "android14-6.1"
     },
     {
