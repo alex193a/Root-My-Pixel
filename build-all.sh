@@ -166,6 +166,11 @@ TARGETS=(
   "felix-BP3A.250905.014"   # Pixel Fold
   "felix-BP4A.251205.006"   # Pixel Fold
   "felix-CP1A.260305.018"   # Pixel Fold
+  "tangorpro-BP1A.250305.020.T2"   # Pixel Tablet
+  "tangorpro-BP2A.250705.008"   # Pixel Tablet
+  "tangorpro-BP3A.250905.014.A1"   # Pixel Tablet
+  "tangorpro-BP4A.251205.006"   # Pixel Tablet
+  "tangorpro-CP1A.260305.018"   # Pixel Tablet
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)

@@ -12,8 +12,8 @@ android {
         applicationId = "com.alex193a.rootmypixel"
         minSdk = 33
         targetSdk = 36
-        versionCode = 13
-        versionName = "2.2"
+        versionCode = 14
+        versionName = "2.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {

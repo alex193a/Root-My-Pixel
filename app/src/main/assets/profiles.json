@@ -4345,17 +4345,137 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "tangorpro-BP1A.250305.020.T2",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.99-android14-11-gd6f926cfde54-ab12786694",
+      "buildDisplay": "BP1A.250305.020.T2",
+      "exploitAsset": "exploits/tangorpro-BP1A.250305.020.T2.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "tangorpro-BP1A.250405.007",
       "codename": "tangorpro",
-      "kernelRelease": "6.1.99-android14-11",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
       "buildDisplay": "BP1A.250405.007",
       "exploitAsset": "exploits/tangorpro-BP1A.250405.007.so",
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "tangorpro-BP1A.250505.005",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250505.005",
+      "exploitAsset": "exploits/tangorpro-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP2A.250605.031.A2",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250605.031.A2",
+      "exploitAsset": "exploits/tangorpro-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP2A.250705.008",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250705.008",
+      "exploitAsset": "exploits/tangorpro-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP2A.250805.005",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250805.005",
+      "exploitAsset": "exploits/tangorpro-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP3A.250905.014.A1",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.250905.014.A1",
+      "exploitAsset": "exploits/tangorpro-BP3A.250905.014.A1.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP3A.251005.004.A2",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.A2",
+      "exploitAsset": "exploits/tangorpro-BP3A.250905.014.A1.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP3A.251105.013.A1",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251105.013.A1",
+      "exploitAsset": "exploits/tangorpro-BP3A.250905.014.A1.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP4A.251205.006",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006",
+      "exploitAsset": "exploits/tangorpro-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP4A.260105.004.E1",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260105.004.E1",
+      "exploitAsset": "exploits/tangorpro-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-BP4A.260205.001",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260205.001",
+      "exploitAsset": "exploits/tangorpro-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-CP1A.260305.018",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260305.018",
+      "exploitAsset": "exploits/tangorpro-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-CP1A.260405.005",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260405.005",
+      "exploitAsset": "exploits/tangorpro-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-CP1A.260505.005",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005",
+      "exploitAsset": "exploits/tangorpro-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "tangorpro-CP2A.260605.012",
+      "codename": "tangorpro",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012",
+      "exploitAsset": "exploits/tangorpro-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "tangorpro-CP2A.260705.006",
       "codename": "tangorpro",
-      "kernelRelease": "6.1.157-android14-11",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
       "buildDisplay": "CP2A.260705.006",
       "exploitAsset": "exploits/tangorpro-CP2A.260705.006.so",
       "kmi": "android14-6.1"
