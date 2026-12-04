@@ -48,7 +48,7 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
 | **Pixel 10 Pro Fold** | `rango`    | 30 builds, `BD3A.250808.001` → `CP2A.260805.005` ([matrix](#pixel-10-pro-fold-rango--build-matrix)) | `android15-6.6` | ✅      |
 | **Pixel 10a**         | `stallion` | 11 builds, `BD6A.251031.001.A4` → `CP2A.260805.005` ([matrix](#pixel-10a-stallion--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 9 Pro Fold**  | `comet`    | 51 builds, `AD1A.240530.030` → `CP2A.260805.005` ([matrix](#pixel-9-pro-fold-comet--build-matrix)) | `android14-6.1` | ✅      |
-| **Pixel 9 Pro**       | `caiman`   | 51 builds, `AD1A.240530.030` → `CP2A.260805.005` ([matrix](#pixel-9-pro-caiman--build-matrix)) | `android14-6.1` | ✅      |
+| **Pixel 9 Pro**       | `caiman`   | 52 builds, `AD1A.240530.030` → `CP2A.260805.005` ([matrix](#pixel-9-pro-caiman--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 9 Pro XL**    | `komodo`   | 52 builds, `AD1A.240530.030` → `CP2A.260805.005` ([matrix](#pixel-9-pro-xl-komodo--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 9**           | `tokay`    | 53 builds, `AD1A.240530.030` → `CP2A.260805.005` ([matrix](#pixel-9-tokay--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 9a**          | `tegu`     | 32 builds, `BD4A.240925.111` → `CP2A.260805.005` ([matrix](#pixel-9a-tegu--build-matrix)) | `android14-6.1` | ✅      |
@@ -561,7 +561,7 @@ Same analysis and rules as the mustang matrix above, on the `android14-6.1` KMI.
 
 
 <details>
-<summary>56 builds analysed — 51 supported, 4 patched</summary>
+<summary>56 builds analysed — 52 supported, 4 patched</summary>
 
 | Build | Kernel | Exploit payload |
 |---|---|---|
@@ -594,6 +594,7 @@ Same analysis and rules as the mustang matrix above, on the `android14-6.1` KMI.
 | `BP1A.250505.005.D1` | `6.1.99-android14-11` | ✅ static |
 | `BP2A.250605.031.A2` | `6.1.124-android14-11` | ✅ static |
 | `BP2A.250705.008` | `` | ✅ static |
+| `BP2A.250705.008` | `6.1.124-android14-11` | ✅ static |
 | `BP2A.250805.005` | `6.1.124-android14-11` | ✅ static |
 | `BP3A.250905.014` | `6.1.134-android14-11` | ✅ static |
 | `BP3A.251005.004.B1` | `6.1.134-android14-11` | ✅ static |

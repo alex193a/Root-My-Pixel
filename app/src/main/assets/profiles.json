@@ -2201,6 +2201,14 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "caiman-BP2A.250705.008",
+      "codename": "caiman",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250705.008",
+      "exploitAsset": "exploits/caiman-BP2A.250805.005.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "bluejay-CP1A.260405.005.so",
       "codename": "bluejay",
       "kernelRelease": "6.1.145-android14-11",
