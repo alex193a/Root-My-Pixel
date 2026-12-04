@@ -49,6 +49,8 @@ TARGETS=(
   "mustang-BP4A.251205.006"   # Pixel 10 Pro XL (kernel 6.6.98)
   "mustang-CP1A.260305.018"   # Pixel 10 Pro XL (kernel 6.6.102)
   "mustang-CP2A.260805.005"   # Pixel 10 Pro XL (kernel 6.6.118, Aug 2026)
+  "grizzly-CD1A.260714.001.A9" # Pixel 11 Pro (kernel 6.12.69)
+  "grizzly-CD1A.261005.003"    # Pixel 11 Pro (kernel 6.12.69, Oct 2026)
   "cubs-CD1A.260714.001.A9"   # Pixel 11 (kernel 6.12.69)
   "cubs-CD1A.261005.003"      # Pixel 11 (kernel 6.12.69, Oct 2026)
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
