@@ -41,7 +41,7 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
 | **Pixel 11**          | `cubs`     | 6 builds, `CD1A.260618.001.A7` → `CD1A.261005.003.B1` ([matrix](#pixel-11-cubs--build-matrix)) | `android16-6.12`| ✅      |
 | **Pixel 11 Pro**      | `grizzly`  | 6 builds, `CD1A.260618.001.A7` → `CD1A.261005.003.B1` ([matrix](#pixel-11-pro-grizzly--build-matrix)) | `android16-6.12`| ✅      |
 | **Pixel 11 Pro XL**   | `kodiak`   | 6 builds, `CD1A.260618.001.A7` → `CD1A.261005.003.B1` ([matrix](#pixel-11-pro-xl-kodiak--build-matrix)) | `android16-6.12`| ✅      |
-| **Pixel 11 Pro Fold** | `yogi`     | `CD1A.260618.001.C3` | `android16-6.12`| ✅      |
+| **Pixel 11 Pro Fold** | `yogi`     | 6 builds, `CD1A.260618.001.A9` → `CD1A.261005.003.B1` ([matrix](#pixel-11-pro-fold-yogi--build-matrix)) | `android16-6.12`| ✅      |
 | **Pixel 10**          | `frankel`  | 35 builds, `BD1A.250702.001` → `CP2A.260805.005` ([matrix](#pixel-10-frankel--build-matrix)) | `android15-6.6` | ✅      |
 | **Pixel 10 Pro**      | `blazer`   | 35 builds, `BD1A.250702.001` → `CP2A.260805.005` ([matrix](#pixel-10-pro-blazer--build-matrix)) | `android15-6.6` | ✅      |
 | **Pixel 10 Pro XL**   | `mustang`  | 35 builds, `BD1A.250702.001` → `CP2A.260805.005` ([matrix](#pixel-10-pro-xl-mustang--build-matrix)) | `android15-6.6` | ✅      |
@@ -375,6 +375,30 @@ KMI (struct layouts verified from the Image BTF).
 |---|---|---|
 | `CD1A.260618.001.A7` | `6.12.69-android16-6` | ✅ static |
 | `CD1A.260618.001.C2` | `6.12.69-android16-6` | ✅ device-tested |
+| `CD1A.260714.001.A9` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.260905.001.B1` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.261005.003` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.261005.003.B1` | `6.12.69-android16-6` | ✅ static |
+| `CP4A.261105.040.B2` | `6.12.81-android16-6` | 🚫 PATCHED |
+| `CP4A.261105.040.D1` | `6.12.81-android16-6` | 🚫 PATCHED |
+| `CP4A.261205.008.A2` | `6.12.81-android16-6` | 🚫 PATCHED |
+| `CP4A.261205.008.B2` | `6.12.81-android16-6` | 🚫 PATCHED |
+
+</details>
+
+
+### Pixel 11 Pro Fold (`yogi`) — build matrix
+
+Same analysis and rules as the mustang matrix above, on the `android16-6.12`
+KMI (struct layouts verified from the Image BTF).
+
+<details>
+<summary>10 builds analysed — 6 supported, 4 patched</summary>
+
+| Build | Kernel | Exploit payload |
+|---|---|---|
+| `CD1A.260618.001.A9` | `6.12.69-android16-6` | ✅ static |
+| `CD1A.260618.001.C3` | `6.12.69-android16-6` | ✅ device-tested |
 | `CD1A.260714.001.A9` | `6.12.69-android16-6` | ✅ static |
 | `CD1A.260905.001.B1` | `6.12.69-android16-6` | ✅ static |
 | `CD1A.261005.003` | `6.12.69-android16-6` | ✅ static |
