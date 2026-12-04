@@ -145,6 +145,9 @@ TARGETS=(
   "panther-BP3A.250905.014"   # Pixel 7
   "panther-BP4A.251205.006"   # Pixel 7
   "panther-CP1A.260305.018"   # Pixel 7
+  "bluejay-BP2A.250705.008"   # Pixel 6a
+  "bluejay-BP3A.250905.014"   # Pixel 6a
+  "bluejay-BP4A.251205.006"   # Pixel 6a
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)

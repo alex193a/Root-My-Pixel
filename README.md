@@ -58,7 +58,7 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
 | **Pixel 7a**          | `lynx`     | 18 builds on 6.1, `BP1A.250305.019` → `CP2A.260805.005` ([matrix](#pixel-7a-lynx--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 7 Pro**       | `cheetah`  | 15 builds on 6.1, `BP1A.250305.019` → `CP2A.260805.005` ([matrix](#pixel-7-pro-cheetah--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 7**           | `panther`  | 15 builds on 6.1, `BP1A.250305.019` → `CP2A.260805.005` ([matrix](#pixel-7-panther--build-matrix)) | `android14-6.1` | ✅      |
-| **Pixel 6a**          | `bluejay`  | `CP2A.260705.006`<br>`CP1A.260405.005` | `android14-6.1` | ✅      |
+| **Pixel 6a**          | `bluejay`  | 14 builds, all on 6.1, `BP2A.250705.008` → `CP2A.260805.005` ([matrix](#pixel-6a-bluejay--build-matrix)) | `android14-6.1` | ✅      |
 | **Pixel 6**           | `oriole`   | `CP2A.260705.006` | `android14-6.1` | ✅      |
 | **Pixel 6 Pro**       | `raven`    | `CP2A.260705.006` | `android14-6.1` | ✅      |
 | **Pixel Fold**        | `felix`    | `CP2A.260605.012`<br>`CP2A.260705.006` | `android14-6.1` | ✅      |
@@ -1230,6 +1230,39 @@ The seven 6.1 kernel Images are the same as the Pixel 9 series, already verified
 | `CP1A.260405.005.B1` | `6.1.145-android14-11` | ✅ static |
 | `CP2A.260605.012` | `6.1.157-android14-11` | ✅ static |
 | `CP2A.260705.006` | `6.1.157-android14-11` | ✅ device-tested |
+| `CP3A.260905.009` | `6.1.162-android14-11` | 🚫 PATCHED |
+| `CP3A.261005.002.A1` | `6.1.162-android14-11` | 🚫 PATCHED |
+| `CP4A.261105.040.A1` | `6.1.172-android14-11` | 🚫 PATCHED |
+| `CP4A.261205.008.B2` | `6.1.172-android14-11` | 🚫 PATCHED |
+
+</details>
+
+
+### Pixel 6a (`bluejay`) — build matrix
+
+bluejay only publishes Android 16/17 builds, so the whole list is on kernel 6.1; the Images are the same as the Pixel 9 series, already verified.
+
+
+
+<details>
+<summary>18 builds analysed — 14 supported on kernel 6.1, 4 patched, none deferred</summary>
+
+| Build | Kernel | Exploit payload |
+|---|---|---|
+| `BP2A.250705.008` | `6.1.124-android14-11` | ✅ static |
+| `BP2A.250705.008.A1` | `6.1.124-android14-11` | ✅ static |
+| `BP3A.250905.014` | `6.1.134-android14-11` | ✅ static |
+| `BP4A.251205.006` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260305.018` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260305.018.A1` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260405.003.A1` | `6.1.145-android14-11` | ✅ static |
+| `CP1A.260405.005` | `6.1.145-android14-11` | ✅ device-tested |
+| `CP1A.260405.005.B1` | `6.1.145-android14-11` | ✅ static |
+| `CP2A.260605.012` | `6.1.157-android14-11` | ✅ static |
+| `CP2A.260605.012.A1` | `6.1.157-android14-11` | ✅ static |
+| `CP2A.260605.012.B1` | `6.1.157-android14-11` | ✅ static |
+| `CP2A.260705.006` | `6.1.157-android14-11` | ✅ device-tested |
+| `CP2A.260705.006.A1` | `6.1.157-android14-11` | ✅ static |
 | `CP3A.260905.009` | `6.1.162-android14-11` | 🚫 PATCHED |
 | `CP3A.261005.002.A1` | `6.1.162-android14-11` | 🚫 PATCHED |
 | `CP4A.261105.040.A1` | `6.1.172-android14-11` | 🚫 PATCHED |
