@@ -43,7 +43,7 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
 | **Pixel 11 Pro XL**   | `kodiak`   | `CD1A.260618.001.C2` | `android16-6.12`| ✅      |
 | **Pixel 11 Pro Fold** | `yogi`     | `CD1A.260618.001.C3` | `android16-6.12`| ✅      |
 | **Pixel 10**          | `frankel`  | 35 builds, `BD1A.250702.001` → `CP2A.260805.005` ([matrix](#pixel-10-frankel--build-matrix)) | `android15-6.6` | ✅      |
-| **Pixel 10 Pro**      | `blazer`   | `CP2A.260705.006` | `android15-6.6` | ✅      |
+| **Pixel 10 Pro**      | `blazer`   | 35 builds, `BD1A.250702.001` → `CP2A.260805.005` ([matrix](#pixel-10-pro-blazer--build-matrix)) | `android15-6.6` | ✅      |
 | **Pixel 10 Pro XL**   | `mustang`  | 35 builds, `BD1A.250702.001` → `CP2A.260805.005` ([matrix](#pixel-10-pro-xl-mustang--build-matrix)) | `android15-6.6` | ✅      |
 | **Pixel 10 Pro Fold** | `rango`    | `CP2A.260705.006` | `android15-6.6` | ✅      |
 | **Pixel 10a**         | `stallion` | `CP2A.260705.006`<br>`CP2A.260805.005` | `android14-6.1` | ✅      |
@@ -183,6 +183,58 @@ from the first build whose kernel carries the CVE-2026-43499 fix.
 
 </details>
 
+
+
+### Pixel 10 Pro (`blazer`) — build matrix
+
+Same analysis and rules as the mustang matrix above.
+
+<details>
+<summary>39 builds analysed — 35 supported, 4 patched</summary>
+
+| Build | Kernel | Exploit payload |
+|---|---|---|
+| `BD1A.250702.001` | `6.6.82-android15-8` | ✅ static |
+| `BD1A.250702.001.A3` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.250721.001` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.250721.001.A1` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.250721.001.B7` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.250721.001.E1` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.251005.003.J5` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.251005.003.W3` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.251005.003.J6` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.251005.003.W4` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.251105.010.E1` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.251105.010.F1` | `6.6.82-android15-8` | ✅ static |
+| `BD3A.251105.010.J3` | `6.6.82-android15-8` | ✅ static |
+| `BP4A.251205.006` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.251205.006.A1` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.251205.006.C1` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.251205.006.A4` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.251205.006.C2` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.251205.006.E1` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.260105.004.A2` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.260105.004.C2` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.260105.004.E1` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.260205.001` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.260205.001.A1` | `6.6.98-android15-8` | ✅ static |
+| `BP4A.260205.001.C1` | `6.6.98-android15-8` | ✅ static |
+| `CP1A.260305.018` | `6.6.102-android15-8` | ✅ static |
+| `CP1A.260405.005` | `6.6.102-android15-8` | ✅ static |
+| `CP1A.260505.005` | `6.6.102-android15-8` | ✅ static |
+| `CP1A.260505.005.A1` | `6.6.102-android15-8` | ✅ static |
+| `CP2A.260605.012` | `6.6.118-android15-8` | ✅ static |
+| `CP2A.260605.012.C1` | `6.6.118-android15-8` | ✅ static |
+| `CP2A.260705.006` | `6.6.118-android15-8` | ✅ device-tested |
+| `CP2A.260705.006.A1` | `6.6.118-android15-8` | ✅ static |
+| `CP2A.260805.005` | `6.6.118-android15-8` | ✅ static |
+| `CP2A.260805.005.A1` | `6.6.118-android15-8` | ✅ static |
+| `CP3A.260905.009` | `6.6.127-android15-8` | 🚫 PATCHED |
+| `CP3A.261005.005` | `6.6.127-android15-8` | 🚫 PATCHED |
+| `CP4A.261105.040.A1` | `6.12.81-android16-6` | 🚫 PATCHED |
+| `CP4A.261205.008.B3` | `6.12.81-android16-6` | 🚫 PATCHED |
+
+</details>
 
 
 ---
