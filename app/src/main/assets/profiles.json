@@ -1329,11 +1329,51 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "grizzly-CD1A.260618.001.A7",
+      "codename": "grizzly",
+      "kernelRelease": "6.12.69-android16-6-gcdc3e5d4075f-ab15730085-4k",
+      "buildDisplay": "CD1A.260618.001.A7",
+      "exploitAsset": "exploits/grizzly-CD1A.260618.001.C2.so",
+      "kmi": "android16-6.12"
+    },
+    {
       "profileId": "grizzly-CD1A.260618.001.C2",
       "codename": "grizzly",
-      "kernelRelease": "6.12.69-android16-6",
+      "kernelRelease": "6.12.69-android16-6-gcdc3e5d4075f-ab15730085-4k",
       "buildDisplay": "CD1A.260618.001.C2",
       "exploitAsset": "exploits/grizzly-CD1A.260618.001.C2.so",
+      "kmi": "android16-6.12"
+    },
+    {
+      "profileId": "grizzly-CD1A.260714.001.A9",
+      "codename": "grizzly",
+      "kernelRelease": "6.12.69-android16-6-g5c5f2fea42dd-ab15835541-4k",
+      "buildDisplay": "CD1A.260714.001.A9",
+      "exploitAsset": "exploits/grizzly-CD1A.260714.001.A9.so",
+      "kmi": "android16-6.12"
+    },
+    {
+      "profileId": "grizzly-CD1A.260905.001.B1",
+      "codename": "grizzly",
+      "kernelRelease": "6.12.69-android16-6-g5c5f2fea42dd-ab15835541-4k",
+      "buildDisplay": "CD1A.260905.001.B1",
+      "exploitAsset": "exploits/grizzly-CD1A.260714.001.A9.so",
+      "kmi": "android16-6.12"
+    },
+    {
+      "profileId": "grizzly-CD1A.261005.003",
+      "codename": "grizzly",
+      "kernelRelease": "6.12.69-android16-6-g70777328ed0e-ab16108597-4k",
+      "buildDisplay": "CD1A.261005.003",
+      "exploitAsset": "exploits/grizzly-CD1A.261005.003.so",
+      "kmi": "android16-6.12"
+    },
+    {
+      "profileId": "grizzly-CD1A.261005.003.B1",
+      "codename": "grizzly",
+      "kernelRelease": "6.12.69-android16-6-g70777328ed0e-ab16108597-4k",
+      "buildDisplay": "CD1A.261005.003.B1",
+      "exploitAsset": "exploits/grizzly-CD1A.261005.003.so",
       "kmi": "android16-6.12"
     },
     {
