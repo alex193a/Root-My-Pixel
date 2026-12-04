@@ -1209,10 +1209,90 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "stallion-BD6A.251031.001.A4",
+      "codename": "stallion",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BD6A.251031.001.A4",
+      "exploitAsset": "exploits/stallion-BD6A.251031.001.A4.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP1A.260305.018",
+      "codename": "stallion",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260305.018",
+      "exploitAsset": "exploits/stallion-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP1A.260405.005",
+      "codename": "stallion",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260405.005",
+      "exploitAsset": "exploits/stallion-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP1A.260505.005",
+      "codename": "stallion",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005",
+      "exploitAsset": "exploits/stallion-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP1A.260505.005.A1",
+      "codename": "stallion",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005.A1",
+      "exploitAsset": "exploits/stallion-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP2A.260605.012",
+      "codename": "stallion",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012",
+      "exploitAsset": "exploits/stallion-CP2A.260805.005.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP2A.260605.012.C1",
+      "codename": "stallion",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012.C1",
+      "exploitAsset": "exploits/stallion-CP2A.260805.005.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP2A.260705.006",
+      "codename": "stallion",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260705.006",
+      "exploitAsset": "exploits/stallion-CP2A.260805.005.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP2A.260705.006.A1",
+      "codename": "stallion",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260705.006.A1",
+      "exploitAsset": "exploits/stallion-CP2A.260805.005.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "stallion-CP2A.260805.005",
       "codename": "stallion",
-      "kernelRelease": "6.1.157-android14-11",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
       "buildDisplay": "CP2A.260805.005",
+      "exploitAsset": "exploits/stallion-CP2A.260805.005.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "stallion-CP2A.260805.005.A1",
+      "codename": "stallion",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260805.005.A1",
       "exploitAsset": "exploits/stallion-CP2A.260805.005.so",
       "kmi": "android14-6.1"
     },
