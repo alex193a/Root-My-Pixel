@@ -104,6 +104,12 @@ TARGETS=(
   "comet-BP3A.250905.014"   # Pixel 9 Pro Fold
   "comet-BP4A.251205.006"   # Pixel 9 Pro Fold
   "comet-CP1A.260305.018"   # Pixel 9 Pro Fold
+  "tegu-BD4A.240925.111"   # Pixel 9a
+  "tegu-BD4A.250405.003"   # Pixel 9a
+  "tegu-BP2A.250705.008"   # Pixel 9a
+  "tegu-BP3A.250905.014"   # Pixel 9a
+  "tegu-BP4A.251205.006"   # Pixel 9a
+  "tegu-CP1A.260305.018"   # Pixel 9a
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)
