@@ -148,6 +148,12 @@ TARGETS=(
   "bluejay-BP2A.250705.008"   # Pixel 6a
   "bluejay-BP3A.250905.014"   # Pixel 6a
   "bluejay-BP4A.251205.006"   # Pixel 6a
+  "oriole-BP1A.250305.019"   # Pixel 6
+  "oriole-BP1A.250405.007"   # Pixel 6
+  "oriole-BP2A.250605.031.A2"   # Pixel 6
+  "oriole-BP3A.250905.014"   # Pixel 6
+  "oriole-BP4A.251205.006"   # Pixel 6
+  "oriole-CP1A.260305.018"   # Pixel 6
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)

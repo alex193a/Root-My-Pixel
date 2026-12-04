@@ -2993,10 +2993,130 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "oriole-BP1A.250305.019",
+      "codename": "oriole",
+      "kernelRelease": "6.1.99-android14-11-gd6f926cfde54-ab12786694",
+      "buildDisplay": "BP1A.250305.019",
+      "exploitAsset": "exploits/oriole-BP1A.250305.019.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-BP1A.250405.007",
+      "codename": "oriole",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250405.007",
+      "exploitAsset": "exploits/oriole-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-BP1A.250505.005",
+      "codename": "oriole",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250505.005",
+      "exploitAsset": "exploits/oriole-BP1A.250405.007.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-BP2A.250605.031.A2",
+      "codename": "oriole",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250605.031.A2",
+      "exploitAsset": "exploits/oriole-BP2A.250605.031.A2.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-BP2A.250605.031.A5",
+      "codename": "oriole",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250605.031.A5",
+      "exploitAsset": "exploits/oriole-BP2A.250605.031.A2.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-BP3A.250905.014",
+      "codename": "oriole",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.250905.014",
+      "exploitAsset": "exploits/oriole-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-BP4A.251205.006",
+      "codename": "oriole",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006",
+      "exploitAsset": "exploits/oriole-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP1A.260305.018",
+      "codename": "oriole",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260305.018",
+      "exploitAsset": "exploits/oriole-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP1A.260305.018.A1",
+      "codename": "oriole",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260305.018.A1",
+      "exploitAsset": "exploits/oriole-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP1A.260405.003.A1",
+      "codename": "oriole",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260405.003.A1",
+      "exploitAsset": "exploits/oriole-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP1A.260405.005",
+      "codename": "oriole",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260405.005",
+      "exploitAsset": "exploits/oriole-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP2A.260605.012",
+      "codename": "oriole",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012",
+      "exploitAsset": "exploits/oriole-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP2A.260605.012.A1",
+      "codename": "oriole",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012.A1",
+      "exploitAsset": "exploits/oriole-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP2A.260605.012.B1",
+      "codename": "oriole",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012.B1",
+      "exploitAsset": "exploits/oriole-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "oriole-CP2A.260705.006",
       "codename": "oriole",
-      "kernelRelease": "6.1.157-android14-11",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
       "buildDisplay": "CP2A.260705.006",
+      "exploitAsset": "exploits/oriole-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "oriole-CP2A.260705.006.A1",
+      "codename": "oriole",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260705.006.A1",
       "exploitAsset": "exploits/oriole-CP2A.260705.006.so",
       "kmi": "android14-6.1"
     },
