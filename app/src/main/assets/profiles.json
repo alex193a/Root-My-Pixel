@@ -281,11 +281,283 @@
       "kmi": "android15-6.6"
     },
     {
+      "profileId": "frankel-BD1A.250702.001",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-g55bfc90aa731-ab13641008-4k",
+      "buildDisplay": "BD1A.250702.001",
+      "exploitAsset": "exploits/frankel-BD1A.250702.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD1A.250702.001.A3",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-g55bfc90aa731-ab13641008-4k",
+      "buildDisplay": "BD1A.250702.001.A3",
+      "exploitAsset": "exploits/frankel-BD1A.250702.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.250721.001",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.250721.001",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.250721.001.A1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.250721.001.A1",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.250721.001.B7",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.250721.001.B7",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.250721.001.E1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.250721.001.E1",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.251005.003.J5",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.251005.003.J5",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.251005.003.W3",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.251005.003.W3",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.251005.003.J6",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.251005.003.J6",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.251005.003.W4",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.251005.003.W4",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.251105.010.E1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.251105.010.E1",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.251105.010.F1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.251105.010.F1",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BD3A.251105.010.J3",
+      "codename": "frankel",
+      "kernelRelease": "6.6.82-android15-8-gd4aed7ed470e-ab13759939-4k",
+      "buildDisplay": "BD3A.251105.010.J3",
+      "exploitAsset": "exploits/frankel-BD3A.250721.001.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.251205.006",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.251205.006",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.251205.006.A1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.251205.006.A1",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.251205.006.C1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.251205.006.C1",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.251205.006.A4",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.251205.006.A4",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.251205.006.C2",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.251205.006.C2",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.251205.006.E1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.251205.006.E1",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.260105.004.A2",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.260105.004.A2",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.260105.004.C2",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.260105.004.C2",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.260105.004.E1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.260105.004.E1",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.260205.001",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.260205.001",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.260205.001.A1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.260205.001.A1",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-BP4A.260205.001.C1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.98-android15-8-g4b48560cd07d-ab14239520-4k",
+      "buildDisplay": "BP4A.260205.001.C1",
+      "exploitAsset": "exploits/frankel-BP4A.251205.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP1A.260305.018",
+      "codename": "frankel",
+      "kernelRelease": "6.6.102-android15-8-g6eb5b2a8c46b-ab14739656-4k",
+      "buildDisplay": "CP1A.260305.018",
+      "exploitAsset": "exploits/frankel-CP1A.260305.018.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP1A.260405.005",
+      "codename": "frankel",
+      "kernelRelease": "6.6.102-android15-8-g6eb5b2a8c46b-ab14739656-4k",
+      "buildDisplay": "CP1A.260405.005",
+      "exploitAsset": "exploits/frankel-CP1A.260305.018.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP1A.260505.005",
+      "codename": "frankel",
+      "kernelRelease": "6.6.102-android15-8-g6eb5b2a8c46b-ab14739656-4k",
+      "buildDisplay": "CP1A.260505.005",
+      "exploitAsset": "exploits/frankel-CP1A.260305.018.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP1A.260505.005.A1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.102-android15-8-g6eb5b2a8c46b-ab14739656-4k",
+      "buildDisplay": "CP1A.260505.005.A1",
+      "exploitAsset": "exploits/frankel-CP1A.260305.018.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP2A.260605.012",
+      "codename": "frankel",
+      "kernelRelease": "6.6.118-android15-8-g53e6e091166e-ab15266607-4k",
+      "buildDisplay": "CP2A.260605.012",
+      "exploitAsset": "exploits/frankel-CP2A.260705.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP2A.260605.012.C1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.118-android15-8-g53e6e091166e-ab15266607-4k",
+      "buildDisplay": "CP2A.260605.012.C1",
+      "exploitAsset": "exploits/frankel-CP2A.260705.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
       "profileId": "frankel-CP2A.260705.006",
       "codename": "frankel",
-      "kernelRelease": "6.6.118-android15-8",
+      "kernelRelease": "6.6.118-android15-8-g53e6e091166e-ab15266607-4k",
       "buildDisplay": "CP2A.260705.006",
       "exploitAsset": "exploits/frankel-CP2A.260705.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP2A.260705.006.A1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.118-android15-8-g53e6e091166e-ab15266607-4k",
+      "buildDisplay": "CP2A.260705.006.A1",
+      "exploitAsset": "exploits/frankel-CP2A.260705.006.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP2A.260805.005",
+      "codename": "frankel",
+      "kernelRelease": "6.6.118-android15-8-g1831c2a45d9b-ab15739706-4k",
+      "buildDisplay": "CP2A.260805.005",
+      "exploitAsset": "exploits/frankel-CP2A.260805.005.so",
+      "kmi": "android15-6.6"
+    },
+    {
+      "profileId": "frankel-CP2A.260805.005.A1",
+      "codename": "frankel",
+      "kernelRelease": "6.6.118-android15-8-g1831c2a45d9b-ab15739706-4k",
+      "buildDisplay": "CP2A.260805.005.A1",
+      "exploitAsset": "exploits/frankel-CP2A.260805.005.so",
       "kmi": "android15-6.6"
     },
     {
