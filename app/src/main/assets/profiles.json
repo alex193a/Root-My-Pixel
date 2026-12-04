@@ -1273,10 +1273,170 @@
       "kmi": "android14-6.1"
     },
     {
+      "profileId": "shiba-BP1A.250305.019",
+      "codename": "shiba",
+      "kernelRelease": "6.1.99-android14-11-gd6f926cfde54-ab12786694",
+      "buildDisplay": "BP1A.250305.019",
+      "exploitAsset": "exploits/shiba-BP1A.250305.019.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP1A.250405.007.B1",
+      "codename": "shiba",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250405.007.B1",
+      "exploitAsset": "exploits/shiba-BP1A.250405.007.B1.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP1A.250505.005.B1",
+      "codename": "shiba",
+      "kernelRelease": "6.1.99-android14-11-gd7dac4b14270-ab12946699",
+      "buildDisplay": "BP1A.250505.005.B1",
+      "exploitAsset": "exploits/shiba-BP1A.250405.007.B1.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP2A.250605.031.A2",
+      "codename": "shiba",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250605.031.A2",
+      "exploitAsset": "exploits/shiba-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP2A.250705.008",
+      "codename": "shiba",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250705.008",
+      "exploitAsset": "exploits/shiba-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP2A.250805.005",
+      "codename": "shiba",
+      "kernelRelease": "6.1.124-android14-11-g8d713f9e8e7b-ab13202960",
+      "buildDisplay": "BP2A.250805.005",
+      "exploitAsset": "exploits/shiba-BP2A.250705.008.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP3A.250905.014",
+      "codename": "shiba",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.250905.014",
+      "exploitAsset": "exploits/shiba-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP3A.251005.004.B1",
+      "codename": "shiba",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.B1",
+      "exploitAsset": "exploits/shiba-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP3A.251005.004.B2",
+      "codename": "shiba",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251005.004.B2",
+      "exploitAsset": "exploits/shiba-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP3A.251105.015",
+      "codename": "shiba",
+      "kernelRelease": "6.1.134-android14-11-g66e758f7d0c0-ab13748739",
+      "buildDisplay": "BP3A.251105.015",
+      "exploitAsset": "exploits/shiba-BP3A.250905.014.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP4A.251205.006",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006",
+      "exploitAsset": "exploits/shiba-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP4A.251205.006.E1",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.251205.006.E1",
+      "exploitAsset": "exploits/shiba-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP4A.260105.004.E1",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260105.004.E1",
+      "exploitAsset": "exploits/shiba-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-BP4A.260205.001",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gc1de4747ac59-ab14219743",
+      "buildDisplay": "BP4A.260205.001",
+      "exploitAsset": "exploits/shiba-BP4A.251205.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-CP1A.260305.018",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260305.018",
+      "exploitAsset": "exploits/shiba-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-CP1A.260405.005",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260405.005",
+      "exploitAsset": "exploits/shiba-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-CP1A.260505.005",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005",
+      "exploitAsset": "exploits/shiba-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-CP1A.260505.005.A1",
+      "codename": "shiba",
+      "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
+      "buildDisplay": "CP1A.260505.005.A1",
+      "exploitAsset": "exploits/shiba-CP1A.260305.018.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-CP2A.260605.012",
+      "codename": "shiba",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260605.012",
+      "exploitAsset": "exploits/shiba-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
       "profileId": "shiba-CP2A.260705.006",
       "codename": "shiba",
-      "kernelRelease": "6.1.157-android14-11",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
       "buildDisplay": "CP2A.260705.006",
+      "exploitAsset": "exploits/shiba-CP2A.260705.006.so",
+      "kmi": "android14-6.1"
+    },
+    {
+      "profileId": "shiba-CP2A.260805.005",
+      "codename": "shiba",
+      "kernelRelease": "6.1.157-android14-11-gbd23337e42e7-ab14791245",
+      "buildDisplay": "CP2A.260805.005",
       "exploitAsset": "exploits/shiba-CP2A.260705.006.so",
       "kmi": "android14-6.1"
     },
