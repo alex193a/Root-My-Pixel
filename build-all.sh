@@ -69,6 +69,17 @@ TARGETS=(
   "komodo-BP3A.250905.014"   # Pixel 9 Pro XL
   "komodo-BP4A.251205.006"   # Pixel 9 Pro XL
   "komodo-CP1A.260305.018"   # Pixel 9 Pro XL
+  "tokay-AD1A.240530.030"   # Pixel 9
+  "tokay-AP3A.241005.015"   # Pixel 9
+  "tokay-AP3A.241105.008"   # Pixel 9
+  "tokay-AP4A.241205.013"   # Pixel 9
+  "tokay-AP4A.250205.002"   # Pixel 9
+  "tokay-BP1A.250305.020"   # Pixel 9
+  "tokay-BP1A.250405.007"   # Pixel 9
+  "tokay-BP2A.250705.008"   # Pixel 9
+  "tokay-BP3A.250905.014"   # Pixel 9
+  "tokay-BP4A.251205.006"   # Pixel 9
+  "tokay-CP1A.260305.018"   # Pixel 9
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)
