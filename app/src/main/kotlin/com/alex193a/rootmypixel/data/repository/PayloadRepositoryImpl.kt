@@ -32,19 +32,35 @@ class PayloadRepositoryImpl(
 
                 val targetCodename = snapshot.device.trim()
                 val targetKernelRel = snapshot.kernelRelease.trim()
+                val targetBuild = snapshot.buildDisplay.trim()
 
-                // /proc/version appends a Git revision to uname -r (for example,
-                // "6.6.118-android15-8-g<sha>"). Profiles intentionally keep the
-                // stable release prefix.
-                val exactMatch = profiles.find { profile ->
+                val candidates = profiles.filter { profile ->
                     targetCodename.isNotEmpty() &&
-                        profile.codename.equals(targetCodename, ignoreCase = true) &&
-                        (targetKernelRel == profile.kernelRelease ||
-                            targetKernelRel.startsWith("${profile.kernelRelease}-"))
+                        profile.codename.equals(targetCodename, ignoreCase = true)
                 }
 
-                if (exactMatch != null) {
-                    Result.Success(exactMatch)
+                // Several builds can ship the same GKI kernel (and therefore the
+                // same payload), so prefer the profile whose buildDisplay matches
+                // what the device actually reports.
+                val buildMatch = candidates.firstOrNull { profile ->
+                    targetBuild.isNotEmpty() &&
+                        profile.buildDisplay.equals(targetBuild, ignoreCase = true)
+                }
+
+                // Otherwise fall back to the most specific kernel release:
+                // full release strings (with git revision and CI id) beat the
+                // stable prefixes used by the older entries.
+                val kernelMatch = candidates
+                    .filter { profile ->
+                        targetKernelRel == profile.kernelRelease ||
+                            targetKernelRel.startsWith("${profile.kernelRelease}-")
+                    }
+                    .maxByOrNull { it.kernelRelease.length }
+
+                val match = buildMatch ?: kernelMatch
+
+                if (match != null) {
+                    Result.Success(match)
                 } else {
                     Result.Error(
                         PayloadError.UnsupportedError(

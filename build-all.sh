@@ -44,6 +44,11 @@ CC="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/$HOST_PLATFORM/bin/aarch64-linux-
 
 # ── Supported devices targets ─────────────────────────────────
 TARGETS=(
+  "mustang-BD1A.250702.001"   # Pixel 10 Pro XL (kernel 6.6.82)
+  "mustang-BD3A.250721.001"   # Pixel 10 Pro XL (kernel 6.6.82, Sep-Nov 2025)
+  "mustang-BP4A.251205.006"   # Pixel 10 Pro XL (kernel 6.6.98)
+  "mustang-CP1A.260305.018"   # Pixel 10 Pro XL (kernel 6.6.102)
+  "mustang-CP2A.260805.005"   # Pixel 10 Pro XL (kernel 6.6.118, Aug 2026)
   "rango-CP2A.260705.006"     # Pixel 10 Pro Fold
   "blazer-CP2A.260705.006"    # Pixel 10 Pro
   "frankel-CP2A.260705.006"   # Pixel 10
