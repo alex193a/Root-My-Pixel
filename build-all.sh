@@ -44,42 +44,49 @@ CC="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/$HOST_PLATFORM/bin/aarch64-linux-
 
 # ── Supported devices targets ─────────────────────────────────
 TARGETS=(
-  "mustang-BD1A.250702.001"   # Pixel 10 Pro XL (kernel 6.6.82)
-  "mustang-BD3A.250721.001"   # Pixel 10 Pro XL (kernel 6.6.82, Sep-Nov 2025)
-  "mustang-BP4A.251205.006"   # Pixel 10 Pro XL (kernel 6.6.98)
-  "mustang-CP1A.260305.018"   # Pixel 10 Pro XL (kernel 6.6.102)
-  "mustang-CP2A.260805.005"   # Pixel 10 Pro XL (kernel 6.6.118, Aug 2026)
-  "yogi-CD1A.260714.001.A9"   # Pixel 11 Pro Fold (kernel 6.12.69)
-  "yogi-CD1A.261005.003"      # Pixel 11 Pro Fold (kernel 6.12.69, Oct 2026)
-  "kodiak-CD1A.260714.001.A9" # Pixel 11 Pro XL (kernel 6.12.69)
-  "kodiak-CD1A.261005.003"    # Pixel 11 Pro XL (kernel 6.12.69, Oct 2026)
-  "grizzly-CD1A.260714.001.A9" # Pixel 11 Pro (kernel 6.12.69)
-  "grizzly-CD1A.261005.003"    # Pixel 11 Pro (kernel 6.12.69, Oct 2026)
-  "cubs-CD1A.260714.001.A9"   # Pixel 11 (kernel 6.12.69)
-  "cubs-CD1A.261005.003"      # Pixel 11 (kernel 6.12.69, Oct 2026)
-  "komodo-AD1A.240530.030"   # Pixel 9 Pro XL
-  "komodo-AD1A.240530.047"   # Pixel 9 Pro XL
-  "komodo-AP3A.241005.015"   # Pixel 9 Pro XL
-  "komodo-AP3A.241105.008"   # Pixel 9 Pro XL
-  "komodo-AP4A.241205.013"   # Pixel 9 Pro XL
-  "komodo-AP4A.250205.002"   # Pixel 9 Pro XL
-  "komodo-BP1A.250305.020"   # Pixel 9 Pro XL
-  "komodo-BP1A.250405.007"   # Pixel 9 Pro XL
-  "komodo-BP2A.250705.008"   # Pixel 9 Pro XL
-  "komodo-BP3A.250905.014"   # Pixel 9 Pro XL
-  "komodo-BP4A.251205.006"   # Pixel 9 Pro XL
-  "komodo-CP1A.260305.018"   # Pixel 9 Pro XL
-  "tokay-AD1A.240530.030"   # Pixel 9
-  "tokay-AP3A.241005.015"   # Pixel 9
-  "tokay-AP3A.241105.008"   # Pixel 9
-  "tokay-AP4A.241205.013"   # Pixel 9
-  "tokay-AP4A.250205.002"   # Pixel 9
-  "tokay-BP1A.250305.020"   # Pixel 9
-  "tokay-BP1A.250405.007"   # Pixel 9
-  "tokay-BP2A.250705.008"   # Pixel 9
-  "tokay-BP3A.250905.014"   # Pixel 9
-  "tokay-BP4A.251205.006"   # Pixel 9
-  "tokay-CP1A.260305.018"   # Pixel 9
+  "mustang-BD1A.250702.001"     # Pixel 10 Pro XL (kernel 6.6.82)
+  "mustang-BD3A.250721.001"     # Pixel 10 Pro XL (kernel 6.6.82, Sep-Nov 2025)
+  "mustang-BP4A.251205.006"     # Pixel 10 Pro XL (kernel 6.6.98)
+  "mustang-CP1A.260305.018"     # Pixel 10 Pro XL (kernel 6.6.102)
+  "mustang-CP2A.260805.005"     # Pixel 10 Pro XL (kernel 6.6.118, Aug 2026)
+  "yogi-CD1A.260618.001.C3"     # Pixel 11 Pro Fold (kernel 6.12.69)
+  "yogi-CD1A.260714.001.A9"     # Pixel 11 Pro Fold (kernel 6.12.69)
+  "yogi-CD1A.261005.003"        # Pixel 11 Pro Fold (kernel 6.12.69, Oct 2026)
+  "kodiak-CD1A.260618.001.C2"   # Pixel 11 Pro XL (kernel 6.12.69)
+  "kodiak-CD1A.260714.001.A9"   # Pixel 11 Pro XL (kernel 6.12.69)
+  "kodiak-CD1A.261005.003"      # Pixel 11 Pro XL (kernel 6.12.69, Oct 2026)
+  "grizzly-CD1A.260618.001.C2"  # Pixel 11 Pro (kernel 6.12.69)
+  "grizzly-CD1A.260714.001.A9"  # Pixel 11 Pro (kernel 6.12.69)
+  "grizzly-CD1A.261005.003"     # Pixel 11 Pro (kernel 6.12.69, Oct 2026)
+  "cubs-CD1A.260618.001.C2"     # Pixel 11 (kernel 6.12.69)
+  "cubs-CD1A.260714.001.A9"     # Pixel 11 (kernel 6.12.69)
+  "cubs-CD1A.261005.003"        # Pixel 11 (kernel 6.12.69, Oct 2026)
+  "komodo-AD1A.240530.030"      # Pixel 9 Pro XL
+  "komodo-AD1A.240530.047"      # Pixel 9 Pro XL
+  "komodo-AP3A.241005.015"      # Pixel 9 Pro XL
+  "komodo-AP3A.241105.008"      # Pixel 9 Pro XL
+  "komodo-AP4A.241205.013"      # Pixel 9 Pro XL
+  "komodo-AP4A.250205.002"      # Pixel 9 Pro XL
+  "komodo-BP1A.250305.020"      # Pixel 9 Pro XL
+  "komodo-BP1A.250405.007"      # Pixel 9 Pro XL
+  "komodo-BP2A.250705.008"      # Pixel 9 Pro XL
+  "komodo-BP3A.250905.014"      # Pixel 9 Pro XL
+  "komodo-BP4A.251205.006"      # Pixel 9 Pro XL
+  "komodo-CP1A.260305.018"      # Pixel 9 Pro XL
+  "komodo-CP2A.260705.006"      # Pixel 9 Pro XL
+  "tokay-AD1A.240530.030"       # Pixel 9
+  "tokay-AD1A.240905.004"       # Pixel 9
+  "tokay-AP3A.241005.015"       # Pixel 9
+  "tokay-AP3A.241105.008"       # Pixel 9
+  "tokay-AP4A.241205.013"       # Pixel 9
+  "tokay-AP4A.250205.002"       # Pixel 9
+  "tokay-BP1A.250305.020"       # Pixel 9
+  "tokay-BP1A.250405.007"       # Pixel 9
+  "tokay-BP2A.250705.008"       # Pixel 9
+  "tokay-BP3A.250905.014"       # Pixel 9
+  "tokay-BP4A.251205.006"       # Pixel 9
+  "tokay-CP1A.260305.018"       # Pixel 9
+  "tokay-CP2A.260705.006"       # Pixel 9
   "caiman-AD1A.240530.030"   # Pixel 9 Pro
   "caiman-AD1A.240530.047"   # Pixel 9 Pro
   "caiman-AP3A.241005.015"   # Pixel 9 Pro
@@ -145,6 +152,7 @@ TARGETS=(
   "panther-BP3A.250905.014"   # Pixel 7
   "panther-BP4A.251205.006"   # Pixel 7
   "panther-CP1A.260305.018"   # Pixel 7
+  "panther-BP2A.250705.008"   # Pixel 7
   "bluejay-BP2A.250705.008"   # Pixel 6a
   "bluejay-BP3A.250905.014"   # Pixel 6a
   "bluejay-BP4A.251205.006"   # Pixel 6a
@@ -166,13 +174,17 @@ TARGETS=(
   "felix-BP3A.250905.014"   # Pixel Fold
   "felix-BP4A.251205.006"   # Pixel Fold
   "felix-CP1A.260305.018"   # Pixel Fold
+  "felix-CP2A.260605.012"   # Pixel Fold
   "tangorpro-BP1A.250305.020.T2"   # Pixel Tablet
+  "tangorpro-BP1A.250405.007"   # Pixel Tablet
   "tangorpro-BP2A.250705.008"   # Pixel Tablet
   "tangorpro-BP3A.250905.014.A1"   # Pixel Tablet
   "tangorpro-BP4A.251205.006"   # Pixel Tablet
   "tangorpro-CP1A.260305.018"   # Pixel Tablet
+  "tangorpro-CP2A.260705.006"   # Pixel Tablet
   "stallion-BD6A.251031.001.A4" # Pixel 10a (kernel 6.1.145)
   "stallion-CP1A.260305.018"    # Pixel 10a (kernel 6.1.145, 2026)
+  "stallion-CP2A.260805.005"    # Pixel 10a (kernel 6.1.145)
   "rango-BD3A.250808.001"     # Pixel 10 Pro Fold (kernel 6.6.82)
   "rango-BP4A.251205.006"     # Pixel 10 Pro Fold (kernel 6.6.98)
   "rango-CP1A.260305.018"     # Pixel 10 Pro Fold (kernel 6.6.102)
@@ -222,7 +234,9 @@ echo "═══ Step 2/3: Build exploit payloads ═══"
 echo ""
 for TARGET in "${TARGETS[@]}"; do
   echo "--- $TARGET ---"
-  make -C "$PAYLOADS" TARGET="$TARGET" ANDROID_NDK_HOME="$ANDROID_NDK_HOME" release
+  # -B forces a rebuild: build/ survives branch switches and NDK changes, so
+  # reusing its artifacts silently ships payloads built from stale sources.
+  make -C "$PAYLOADS" TARGET="$TARGET" ANDROID_NDK_HOME="$ANDROID_NDK_HOME" -B release
   SRC="$PAYLOADS/build/$TARGET/cve-2026-43499-app.release.so"
   if [ -f "$SRC" ]; then
     cp "$SRC" "$ASSETS/$TARGET.so"
