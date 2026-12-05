@@ -91,34 +91,19 @@ object NativeProbe {
         val versionParts = kernelRelease.split(" ")
         val release = if (versionParts.size >= 3) versionParts[2] else kernelRelease
 
-        val buildDisplay = android.os.Build.DISPLAY.takeIf { it.isNotBlank() } ?: runCatching {
-            Runtime.getRuntime().exec(arrayOf("getprop", "ro.build.display.id"))
-                .inputStream.bufferedReader().readText().trim()
-        }.getOrDefault("")
-
-        val model = android.os.Build.MODEL.takeIf { it.isNotBlank() } ?: runCatching {
-            Runtime.getRuntime().exec(arrayOf("getprop", "ro.product.model"))
-                .inputStream.bufferedReader().readText().trim()
-        }.getOrDefault("")
-
-        val device = android.os.Build.DEVICE.takeIf { it.isNotBlank() } ?: runCatching {
-            Runtime.getRuntime().exec(arrayOf("getprop", "ro.product.device"))
-                .inputStream.bufferedReader().readText().trim()
-        }.getOrDefault("")
-
+        val buildDisplay = android.os.Build.DISPLAY.takeIf { it.isNotBlank() }
+            ?: getprop("ro.build.display.id")
+        val model = android.os.Build.MODEL.takeIf { it.isNotBlank() }
+            ?: getprop("ro.product.model")
+        val device = android.os.Build.DEVICE.takeIf { it.isNotBlank() }
+            ?: getprop("ro.product.device")
         val sdkVersion = if (android.os.Build.VERSION.SDK_INT > 0) {
             android.os.Build.VERSION.SDK_INT
         } else {
-            runCatching {
-                Runtime.getRuntime().exec(arrayOf("getprop", "ro.build.version.sdk"))
-                    .inputStream.bufferedReader().readText().trim().toInt()
-            }.getOrDefault(0)
+            getprop("ro.build.version.sdk").toIntOrNull() ?: 0
         }
-
-        val abi = android.os.Build.SUPPORTED_ABIS.firstOrNull() ?: runCatching {
-            Runtime.getRuntime().exec(arrayOf("getprop", "ro.product.cpu.abi"))
-                .inputStream.bufferedReader().readText().trim()
-        }.getOrDefault("arm64-v8a")
+        val abi = android.os.Build.SUPPORTED_ABIS.firstOrNull()
+            ?: getprop("ro.product.cpu.abi").ifBlank { "arm64-v8a" }
 
         val pageSize = runCatching {
             android.system.Os.sysconf(android.system.OsConstants._SC_PAGESIZE).toInt()
@@ -135,6 +120,18 @@ object NativeProbe {
             device = device,
         )
     }
+
+    /**
+     * Reads a system property as a last-resort fallback. Reaps the child
+     * process so repeated probes never leave zombies behind.
+     */
+    private fun getprop(name: String): String = runCatching {
+        val process = Runtime.getRuntime().exec(arrayOf("getprop", name))
+        val output = process.inputStream.bufferedReader().use { it.readText().trim() }
+        process.errorStream.close()
+        process.waitFor()
+        output
+    }.getOrDefault("")
 }
 
 data class DeviceInfo(
@@ -147,3 +144,16 @@ data class DeviceInfo(
     val model: String,
     val device: String,
 )
+
+/** Single mapping from the probed device info to the domain snapshot. */
+fun DeviceInfo.toSnapshot(): com.alex193a.rootmypixel.domain.model.DeviceSnapshot =
+    com.alex193a.rootmypixel.domain.model.DeviceSnapshot(
+        kernelRelease = kernelRelease,
+        kernelVersion = kernelVersion,
+        buildDisplay = buildDisplay,
+        sdkVersion = sdkVersion,
+        abi = abi,
+        pageSize = pageSize,
+        model = model,
+        device = device,
+    )

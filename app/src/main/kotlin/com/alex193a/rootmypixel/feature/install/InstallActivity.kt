@@ -498,7 +498,11 @@ private fun InstallerLog(
                 }
             }
             Text(
-                text = output.ifBlank { stringResource(R.string.install_preparing) },
+                // The state log is capped at 256 KiB for export fidelity, but
+                // rendering the whole buffer in one Text is too expensive to
+                // recompose on every poll — keep only the visible tail here.
+                text = output.takeLast(MAX_RENDER_CHARS)
+                    .ifBlank { stringResource(R.string.install_preparing) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
@@ -560,3 +564,6 @@ private fun stepState(
         else -> 0
     }
 }
+
+/** Tail of the state log that gets rendered on screen. */
+private const val MAX_RENDER_CHARS = 20_000

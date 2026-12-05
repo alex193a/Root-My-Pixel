@@ -1,16 +1,12 @@
 package com.alex193a.rootmypixel.feature.install
 
 import android.app.Application
-import android.content.ComponentName
-import android.content.ServiceConnection
 import android.content.pm.PackageManager
-import android.os.IBinder
 import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.alex193a.rootmypixel.R
 import com.alex193a.rootmypixel.core.Result
-import com.alex193a.rootmypixel.domain.model.DeviceSnapshot
 import com.alex193a.rootmypixel.domain.model.InstallPhase
 import com.alex193a.rootmypixel.domain.model.InstallUiState
 import com.alex193a.rootmypixel.domain.model.PayloadExecutionError
@@ -23,13 +19,12 @@ import com.alex193a.rootmypixel.domain.model.UnrootWarningUi
 import com.alex193a.rootmypixel.domain.model.VerifiedPayloads
 import com.alex193a.rootmypixel.domain.usecase.DownloadPayloadsUseCase
 import com.alex193a.rootmypixel.domain.usecase.ResolveTargetUseCase
-import com.alex193a.rootmypixel.shizuku.ExploitService
-import com.alex193a.rootmypixel.shizuku.IExploitService
 import com.alex193a.rootmypixel.utils.KernelSuInstallChecks
 import com.alex193a.rootmypixel.utils.NativeProbe
-import com.alex193a.rootmypixel.utils.RootShellProbe
+import com.alex193a.rootmypixel.utils.RootShellManager
 import com.alex193a.rootmypixel.utils.UnrootCommandOutcome
 import com.alex193a.rootmypixel.utils.UnrootIssue
+import com.alex193a.rootmypixel.utils.toSnapshot
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -37,11 +32,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.java.KoinJavaComponent.get
-import rikka.shizuku.Shizuku
 import java.io.File
-import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.milliseconds
 
 data class TargetCatalogUiState(
@@ -58,6 +52,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     private val downloadPayloadsUseCase: DownloadPayloadsUseCase by lazy {
         get(DownloadPayloadsUseCase::class.java)
     }
+    private val rootShell by lazy { RootShellManager(app) }
 
     private val mutableState = MutableStateFlow(InstallUiState())
     private val mutableTargetCatalog = MutableStateFlow(TargetCatalogUiState())
@@ -78,10 +73,9 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         discoveryJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 val probe = NativeProbe.run()
-                val deviceInfo = NativeProbe.readDeviceSnapshot()
                 val kernelSuStatus = NativeProbe.kernelSuStatus()
                 if (kernelSuStatus.isActive) {
-                    val rootTransport = findAvailableRootTransport()
+                    val rootTransport = rootShell.findAvailableRootTransport()
                     mutableState.value = InstallUiState(
                         phase = InstallPhase.Installed,
                         message = app.getString(R.string.status_ksu_active),
@@ -102,18 +96,9 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                     )
                     return@launch
                 }
-                val snapshot = DeviceSnapshot(
-                    kernelRelease = deviceInfo.kernelRelease,
-                    kernelVersion = deviceInfo.kernelVersion,
-                    buildDisplay = deviceInfo.buildDisplay,
-                    sdkVersion = deviceInfo.sdkVersion,
-                    abi = deviceInfo.abi,
-                    pageSize = deviceInfo.pageSize,
-                    model = deviceInfo.model,
-                    device = deviceInfo.device,
-                )
-                val result = resolveTargetUseCase(snapshot)
-                when (result) {
+                val snapshot = NativeProbe.readDeviceSnapshot().toSnapshot()
+
+                when (val result = resolveTargetUseCase(snapshot)) {
                     is Result.Success -> {
                         val profile = result.data
                         mutableState.value = InstallUiState(
@@ -156,18 +141,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             )
             try {
                 setPhase(InstallPhase.Checking, app.getString(R.string.status_checking))
-                val deviceInfo = NativeProbe.readDeviceSnapshot()
-
-                val snapshot = DeviceSnapshot(
-                    kernelRelease = deviceInfo.kernelRelease,
-                    kernelVersion = deviceInfo.kernelVersion,
-                    buildDisplay = deviceInfo.buildDisplay,
-                    sdkVersion = deviceInfo.sdkVersion,
-                    abi = deviceInfo.abi,
-                    pageSize = deviceInfo.pageSize,
-                    model = deviceInfo.model,
-                    device = deviceInfo.device,
-                )
+                val snapshot = NativeProbe.readDeviceSnapshot().toSnapshot()
 
                 val profile = when {
                     profileId != null -> {
@@ -197,7 +171,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 }
                 appendLog("Payloads extracted from APK")
 
-                val useShizuku = hasShizukuPermission()
+                val useShizuku = rootShell.hasShizukuShell()
                 require(useShizuku) {
                     app.getString(R.string.error_shizuku_required)
                 }
@@ -209,11 +183,13 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                     is Result.Error -> {
                         val error = exploitResult.error
                         appendLog("[-] ${error.message}")
-                        mutableState.value = mutableState.value.copy(
-                            phase = InstallPhase.Failed,
-                            message = error.message,
-                            retryAllowed = error.retryable,
-                        )
+                        mutableState.update {
+                            it.copy(
+                                phase = InstallPhase.Failed,
+                                message = error.message,
+                                retryAllowed = error.retryable,
+                            )
+                        }
                         return@launch
                     }
                 }
@@ -221,10 +197,10 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 if (permissiveOnly) {
                     setPhase(InstallPhase.Installed, "SELinux permissive + root shell ready")
                     appendLog("Install complete — permissive mode, KernelSU skipped")
-                    val rootTransport = findAvailableRootTransport()
-                    mutableState.value = mutableState.value.copy(
-                        canUnrootCurrentSession = rootTransport != null,
-                    )
+                    val rootTransport = rootShell.findAvailableRootTransport()
+                    mutableState.update {
+                        it.copy(canUnrootCurrentSession = rootTransport != null)
+                    }
                     appendLog(
                         rootTransport?.let {
                             "[+] Unroot root transport verified: ${it.label}"
@@ -236,10 +212,10 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
 
                     setPhase(InstallPhase.Installed, app.getString(R.string.status_ksu_active))
                     appendLog(app.getString(R.string.log_install_complete))
-                    val rootTransport = findAvailableRootTransport()
-                    mutableState.value = mutableState.value.copy(
-                        canUnrootCurrentSession = rootTransport != null,
-                    )
+                    val rootTransport = rootShell.findAvailableRootTransport()
+                    mutableState.update {
+                        it.copy(canUnrootCurrentSession = rootTransport != null)
+                    }
                     appendLog(
                         if (rootTransport != null) {
                             "[+] Unroot root transport verified: ${rootTransport.label}"
@@ -251,72 +227,12 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 appendLog("[-] ${error.message ?: error.javaClass.simpleName}")
-                setPhase(InstallPhase.Failed, app.getString(R.string.status_install_failed))
+                setPhase(
+                    InstallPhase.Failed,
+                    error.message ?: app.getString(R.string.status_install_failed),
+                )
             }
         }
-    }
-
-    // --- Shizuku UserService helpers ---
-
-    private data class ShizukuServiceHandle(
-        val service: IExploitService,
-        val conn: ServiceConnection,
-    )
-
-    private enum class RootTransport(val label: String) {
-        AppSu("ReSukiSU app su"),
-        AppCveHelper("current-install CVE helper"),
-        ShizukuCveSu("current-install CVE su via Shizuku"),
-    }
-
-    private fun bindExploitService(): ShizukuServiceHandle? {
-        val args = Shizuku.UserServiceArgs(
-            ComponentName(app.packageName, ExploitService::class.java.name)
-        )
-            .daemon(false)
-            .processNameSuffix("exploit_service")
-            .version(1)
-
-        var service: IExploitService? = null
-        val conn = object : ServiceConnection {
-            override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
-                service = IExploitService.Stub.asInterface(binder)
-                synchronized(this) {
-                    (this as Object).notifyAll()
-                }
-            }
-            override fun onServiceDisconnected(name: ComponentName?) {
-                service = null
-            }
-        }
-
-        Shizuku.bindUserService(args, conn)
-
-        // Wait up to 5 seconds for connection
-        synchronized(conn as Object) {
-            if (service == null) {
-                try {
-                    (conn as Object).wait(5000)
-                } catch (_: InterruptedException) {
-                }
-            }
-        }
-
-        val svc = service ?: run {
-            Shizuku.unbindUserService(args, conn, true)
-            return null
-        }
-        return ShizukuServiceHandle(svc, conn)
-    }
-
-    private fun unbindExploitService(handle: ShizukuServiceHandle) {
-        val args = Shizuku.UserServiceArgs(
-            ComponentName(app.packageName, ExploitService::class.java.name)
-        )
-            .daemon(false)
-            .processNameSuffix("exploit_service")
-            .version(1)
-        Shizuku.unbindUserService(args, handle.conn, true)
     }
 
     // --- Exploit execution ---
@@ -336,10 +252,10 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     private suspend fun executeExploitViaShizuku(
         payloads: VerifiedPayloads,
     ): Result<Unit, PayloadExecutionError> {
-        val helper = File(app.applicationInfo.nativeLibraryDir, "libcve43499root.so")
+        val helper = rootShell.cveHelper
         require(helper.exists()) { app.getString(R.string.error_helper_unavailable) }
 
-        val handle = bindExploitService()
+        val handle = rootShell.bindExploitService()
             ?: throw IllegalStateException("Failed to bind Shizuku UserService")
 
         try {
@@ -356,7 +272,11 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
 
             while (handle.service.isRunning) {
                 val remoteLog = handle.service.getLog()
-                val fileLog = handle.service.exec("cat /data/local/tmp/exploit.log 2>/dev/null || true")
+                // Bound the file log: a full `cat` would exceed the ~1 MB binder
+                // transaction limit and could block on a full pipe.
+                val fileLog = handle.service.exec(
+                    "tail -c $REMOTE_FILE_LOG_LIMIT /data/local/tmp/exploit.log 2>/dev/null || true",
+                )
                 val currentLog = if (fileLog.length > remoteLog.length) fileLog else remoteLog
 
                 if (currentLog != lastRawLog) {
@@ -376,7 +296,9 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
 
             val exitCode = handle.service.waitFor()
             val remoteLog = handle.service.getLog()
-            val fileLog = handle.service.exec("cat /data/local/tmp/exploit.log 2>/dev/null || true")
+            val fileLog = handle.service.exec(
+                "tail -c $REMOTE_FILE_LOG_LIMIT /data/local/tmp/exploit.log 2>/dev/null || true",
+            )
             val finalLog = listOf(remoteLog, fileLog)
                 .filter(String::isNotBlank)
                 .distinct()
@@ -445,20 +367,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             }
             return Result.Success(Unit)
         } finally {
-            unbindExploitService(handle)
-        }
-    }
-
-    // Shizuku helpers
-
-    private fun hasShizukuPermission(): Boolean {
-        return try {
-            Shizuku.pingBinder() &&
-            Shizuku.isPreV11().not() &&
-            Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED &&
-            Shizuku.getUid() == 2000
-        } catch (_: Exception) {
-            false
+            rootShell.unbindExploitService(handle)
         }
     }
 
@@ -467,10 +376,16 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     private fun installKernelSu(payloads: VerifiedPayloads) {
         val ksudSource = payloads.kernelSu.absolutePath
         val ksudDest = "/data/local/tmp/ksud-pixel"
-        val helper = File(app.applicationInfo.nativeLibraryDir, "libcve43499root.so")
+        val helper = rootShell.cveHelper
 
-        // 1. Wait for daemon to be ready
-        awaitDaemonSocket()
+        // 1. Wait for daemon to be ready. A missing socket is not conclusive:
+        // the bounded helper retries below still allow a slow daemon to start.
+        if (!awaitDaemonSocket()) {
+            appendLog(
+                "[!] Root daemon socket not available after " +
+                    "${DAEMON_SOCKET_TIMEOUT_MILLIS / 1000}s; probing root helper...",
+            )
+        }
         diagnoseDaemon()
 
         // 2. Stage ksud via daemon root (cp + chmod + chown)
@@ -478,10 +393,10 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         val stageCmd = "cp '$ksudSource' $ksudDest && chmod 755 $ksudDest && " +
             "chown root:root $ksudDest"
         var stageSuccess = false
-        for (attempt in 1..5) {
-            val result = runHelper(helper, "-c", stageCmd)
+        for (attempt in 1..STAGE_ATTEMPTS) {
+            val result = rootShell.runHelper(helper, "-c", stageCmd)
             if (result.code == 0) {
-                val verify = runHelper(helper, "-c", "ls -la $ksudDest")
+                val verify = rootShell.runHelper(helper, "-c", "ls -la $ksudDest")
                 if (verify.output.contains("rwxr-xr-x") ||
                     verify.output.contains("-rwxr-xr-x")) {
                     appendLog("ReSukiSU staged: ${verify.output.trim()}")
@@ -493,12 +408,12 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             Thread.sleep(1000)
         }
         require(stageSuccess) {
-            app.getString(R.string.error_ksu_stage, "stage failed after 5 attempts")
+            app.getString(R.string.error_ksu_stage, "stage failed after $STAGE_ATTEMPTS attempts")
         }
 
         // 3. Execute late-load via daemon root
         appendLog("[*] Triggering KernelSU late-load (kmi=${payloads.kmi})...")
-        val lateResult = runHelper(helper, "-c",
+        val lateResult = rootShell.runHelper(helper, "-c",
             "$ksudDest late-load --kmi ${payloads.kmi}")
         if (lateResult.output.isNotBlank()) {
             appendLog(lateResult.output.take(2000))
@@ -518,13 +433,13 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     private fun verifyKernelSuLoaded(
         helper: File,
         ksudDest: String,
-        lateResult: CommandResult,
+        lateResult: RootShellManager.CommandResult,
     ) {
         var nativeStatus = NativeProbe.KernelSuStatus()
-        var debugResult = CommandResult(-1, "not attempted")
-        var moduleResult = CommandResult(-1, "not attempted")
+        var debugResult = RootShellManager.CommandResult(-1, "not attempted")
+        var moduleResult = RootShellManager.CommandResult(-1, "not attempted")
 
-        for (attempt in 1..10) {
+        for (attempt in 1..VERIFY_ATTEMPTS) {
             nativeStatus = NativeProbe.kernelSuStatus()
             if (nativeStatus.isActive) {
                 appendLog(
@@ -535,7 +450,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 return
             }
 
-            debugResult = runHelper(helper, "-c", "$ksudDest debug info")
+            debugResult = rootShell.runHelper(helper, "-c", "$ksudDest debug info")
             if (debugResult.code == 0 &&
                 KernelSuInstallChecks.debugInfoShowsActiveKernelSu(debugResult.output)
             ) {
@@ -546,7 +461,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 return
             }
 
-            moduleResult = runHelper(helper, "-c", "grep '^kernelsu ' /proc/modules")
+            moduleResult = rootShell.runHelper(helper, "-c", "grep '^kernelsu ' /proc/modules")
             if (moduleResult.code == 0 &&
                 KernelSuInstallChecks.procModulesShowsActiveKernelSu(moduleResult.output)
             ) {
@@ -557,7 +472,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 return
             }
 
-            Thread.sleep(500)
+            Thread.sleep(VERIFY_RETRY_DELAY_MILLIS)
         }
 
         val diagnostics = buildString {
@@ -589,10 +504,10 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         }
 
         appendLog("[*] Verifying the installed ReSukiSU manager signature...")
-        val signatureResult = runHelper(
+        val signatureResult = rootShell.runHelper(
             helper,
             "-c",
-            "$ksudDest debug get-sign ${shellQuote(apkPath)}",
+            "$ksudDest debug get-sign ${rootShell.shellQuote(apkPath)}",
         )
         if (signatureResult.code != 0) {
             appendLog(
@@ -612,7 +527,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         }
 
         appendLog("[*] Registering the ReSukiSU manager with the module...")
-        val setResult = runHelper(
+        val setResult = rootShell.runHelper(
             helper,
             "-c",
             "$ksudDest kernel dynamic-manager set ${signature.size} ${signature.hash}",
@@ -625,7 +540,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             return
         }
 
-        val getResult = runHelper(helper, "-c", "$ksudDest kernel dynamic-manager get")
+        val getResult = rootShell.runHelper(helper, "-c", "$ksudDest kernel dynamic-manager get")
         val registeredSignature = if (getResult.code == 0) {
             KernelSuInstallChecks.parseManagerSignature(getResult.output)
         } else {
@@ -642,36 +557,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         appendLog("[+] ReSukiSU manager registered and verified")
     }
 
-    private fun shellQuote(value: String): String =
-        "'${value.replace("'", "'\"'\"'")}'"
-
-    private fun runHelper(helper: File, vararg arguments: String): CommandResult {
-        for (attempt in 1..5) {
-            val process = ProcessBuilder(listOf(helper.absolutePath) + arguments)
-                .redirectErrorStream(true)
-                .start()
-            val finished = process.waitFor(COMMAND_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            if (!finished) {
-                process.destroyForcibly()
-                process.waitFor()
-            }
-            val output = process.inputStream.bufferedReader().use { it.readText() }
-            val result = CommandResult(
-                if (finished) process.exitValue() else COMMAND_TIMEOUT_CODE,
-                output.trim(),
-            )
-
-            val transient = result.output.contains("No such file or directory") ||
-                result.output.contains("Connection refused") ||
-                result.code == 127
-            if (!transient || attempt == 5) {
-                return result
-            }
-            Thread.sleep(1500)
-        }
-        return CommandResult(1, "runHelper: exhausted retries")
-    }
-
     fun refreshUnrootAvailability() {
         if (installJob?.isActive == true ||
             mutableState.value.phase != InstallPhase.Installed ||
@@ -679,10 +564,10 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         ) return
 
         unrootCapabilityJob = viewModelScope.launch(Dispatchers.IO) {
-            val rootTransport = findAvailableRootTransport()
-            mutableState.value = mutableState.value.copy(
-                canUnrootCurrentSession = rootTransport != null,
-            )
+            val rootTransport = rootShell.findAvailableRootTransport()
+            mutableState.update {
+                it.copy(canUnrootCurrentSession = rootTransport != null)
+            }
             appendLog(
                 rootTransport?.let {
                     "[+] Unroot root transport verified: ${it.label}"
@@ -692,59 +577,22 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    private fun findAvailableRootTransport(): RootTransport? {
-        val suResult = runCatching {
-            runCommand(listOf("su", "-c", ROOT_ID_COMMAND), ROOT_PROBE_TIMEOUT_SECONDS)
-        }.getOrNull()
-        if (suResult != null && RootShellProbe.isRoot(suResult.code, suResult.output)) {
-            return RootTransport.AppSu
-        }
-
-        val helper = File(app.applicationInfo.nativeLibraryDir, "libcve43499root.so")
-        if (helper.exists()) {
-            val helperResult = runCatching {
-                runCommand(
-                    listOf(helper.absolutePath, "-c", ROOT_ID_COMMAND),
-                    ROOT_PROBE_TIMEOUT_SECONDS,
-                )
-            }.getOrNull()
-            if (helperResult != null &&
-                RootShellProbe.isRoot(helperResult.code, helperResult.output)
-            ) {
-                return RootTransport.AppCveHelper
-            }
-        }
-
-        if (!File(SHIZUKU_CVE_SU).exists() ||
-            !File(SHIZUKU_CVE_SOCKET).exists() ||
-            !hasShizukuPermission()
-        ) return null
-
-        val handle = runCatching { bindExploitService() }.getOrNull() ?: return null
-        return try {
-            val output = handle.service.exec("$SHIZUKU_CVE_SU -c '$ROOT_ID_COMMAND'")
-            if (RootShellProbe.isRoot(0, output)) RootTransport.ShizukuCveSu else null
-        } catch (_: Exception) {
-            null
-        } finally {
-            unbindExploitService(handle)
-        }
-    }
-
     fun unrootCurrentSession() {
         if (mutableState.value.phase != InstallPhase.Installed ||
             !mutableState.value.canUnrootCurrentSession
         ) return
 
         viewModelScope.launch(Dispatchers.IO) {
-            mutableState.value = mutableState.value.copy(
-                phase = InstallPhase.Checking,
-                message = app.getString(R.string.status_unrooting),
-                canUnrootCurrentSession = false,
-            )
+            mutableState.update {
+                it.copy(
+                    phase = InstallPhase.Checking,
+                    message = app.getString(R.string.status_unrooting),
+                    canUnrootCurrentSession = false,
+                )
+            }
             appendLog("[*] Verifying an Unroot root transport...")
 
-            val rootTransport = findAvailableRootTransport()
+            val rootTransport = rootShell.findAvailableRootTransport()
             if (rootTransport == null) {
                 appendLog("[-] Neither the app su grant nor the current CVE root shell is available")
                 showUnrootWarning(UnrootIssue.affectedByMissingTransport, canRetry = false)
@@ -759,7 +607,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 return@launch
             }
             appendLog("[*] Removing privileged root state...")
-            val outcome = executeUnrootScript(command)
+            val outcome = rootShell.executeUnrootScript(command, ::appendLog)
             if (outcome.cleanupComplete && outcome.rebootRequested) {
                 appendLog("[+] Cleanup complete; reboot requested")
             } else {
@@ -776,25 +624,29 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     fun continueUnrootReboot() {
         if (mutableState.value.unrootWarning == null) return
         viewModelScope.launch(Dispatchers.IO) {
-            mutableState.value = mutableState.value.copy(
-                phase = InstallPhase.Checking,
-                message = app.getString(R.string.status_unrooting),
-                unrootWarning = null,
-            )
+            mutableState.update {
+                it.copy(
+                    phase = InstallPhase.Checking,
+                    message = app.getString(R.string.status_unrooting),
+                    unrootWarning = null,
+                )
+            }
             appendLog("[*] User requested reboot despite incomplete cleanup")
 
-            if (!requestReboot()) {
+            if (!rootShell.requestReboot(::appendLog)) {
                 showUnrootWarning(listOf(UnrootIssue.Reboot))
             }
         }
     }
 
     fun cancelUnrootReboot() {
-        mutableState.value = mutableState.value.copy(
-            phase = InstallPhase.Installed,
-            message = app.getString(R.string.status_unroot_incomplete),
-            unrootWarning = null,
-        )
+        mutableState.update {
+            it.copy(
+                phase = InstallPhase.Installed,
+                message = app.getString(R.string.status_unroot_incomplete),
+                unrootWarning = null,
+            )
+        }
         appendLog("[*] Reboot cancelled by user")
     }
 
@@ -809,140 +661,42 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             issues = issues.distinct(),
             hasStructuredOutput = true,
         )
-        mutableState.value = mutableState.value.copy(
-            phase = InstallPhase.Installed,
-            message = app.getString(R.string.status_unroot_incomplete),
-            canUnrootCurrentSession = canRetry ?: (findAvailableRootTransport() != null),
-            unrootWarning = UnrootWarningUi(outcome.failedItemsText(app)),
-        )
-    }
-
-    private fun executeUnrootScript(script: String): UnrootCommandOutcome {
-        fun parseAttempt(transport: String, result: CommandResult): UnrootCommandOutcome? {
-            val outcome = UnrootCommandOutcome.parse(result.output)
-            appendLog(
-                "[*] $transport output (exit=${result.code}):\n" +
-                        result.output.ifBlank { "no output" },
+        val canRetryNow = canRetry ?: (rootShell.findAvailableRootTransport() != null)
+        mutableState.update {
+            it.copy(
+                phase = InstallPhase.Installed,
+                message = app.getString(R.string.status_unroot_incomplete),
+                canUnrootCurrentSession = canRetryNow,
+                unrootWarning = UnrootWarningUi(outcome.failedItemsText(app)),
             )
-            return if (outcome.cleanupComplete ||
-                (outcome.hasStructuredOutput && !outcome.transportUnavailable)
-            ) outcome else null
-        }
-
-        runCatching { runCommand(listOf("su", "-c", script)) }
-            .getOrNull()
-            ?.let { parseAttempt("ReSukiSU app su", it) }
-            ?.let { return it }
-
-        val helper = File(app.applicationInfo.nativeLibraryDir, "libcve43499root.so")
-        if (helper.exists()) {
-            runCatching { runCommand(listOf(helper.absolutePath, "-c", script)) }
-                .getOrNull()
-                ?.let { parseAttempt("current-install CVE helper", it) }
-                ?.let { return it }
-        }
-
-        if (hasShizukuPermission() &&
-            File(SHIZUKU_CVE_SU).exists() &&
-            File(SHIZUKU_CVE_SOCKET).exists()
-        ) {
-            val handle = runCatching { bindExploitService() }.getOrNull()
-            if (handle != null) {
-                try {
-                    val output = handle.service.exec(
-                        "$SHIZUKU_CVE_SU -c ${shellQuote(script)}",
-                    )
-                    parseAttempt("current-install CVE su via Shizuku", CommandResult(0, output))
-                        ?.let { return it }
-                } catch (error: Exception) {
-                    appendLog("[-] Shizuku CVE unroot error: ${error.message}")
-                } finally {
-                    unbindExploitService(handle)
-                }
-            }
-        }
-
-        return UnrootCommandOutcome(
-            cleanupComplete = false,
-            rebootRequested = false,
-            transportUnavailable = true,
-            issues = UnrootIssue.affectedByMissingTransport,
-            hasStructuredOutput = true,
-        )
-    }
-
-    private fun requestReboot(): Boolean {
-        val helper = File(app.applicationInfo.nativeLibraryDir, "libcve43499root.so")
-        val commands = buildList {
-            add(listOf("su", "-c", REBOOT_COMMAND))
-            if (helper.exists()) add(listOf(helper.absolutePath, "-c", REBOOT_COMMAND))
-        }
-        commands.forEach { command ->
-            val output = runCatching { runCommand(command).output }.getOrDefault("")
-            appendLog("[*] Reboot attempt: ${output.ifBlank { "no output" }}")
-            if (output.contains("UNROOT_REBOOT_REQUESTED")) return true
-        }
-
-        if (!hasShizukuPermission() ||
-            !File(SHIZUKU_CVE_SU).exists() ||
-            !File(SHIZUKU_CVE_SOCKET).exists()
-        ) return false
-
-        val handle = runCatching { bindExploitService() }.getOrNull() ?: return false
-        return try {
-            val output = handle.service.exec(
-                "$SHIZUKU_CVE_SU -c ${shellQuote(REBOOT_COMMAND)}",
-            )
-            appendLog("[*] Shizuku CVE reboot attempt: $output")
-            output.contains("UNROOT_REBOOT_REQUESTED")
-        } catch (error: Exception) {
-            appendLog("[-] Shizuku CVE reboot error: ${error.message}")
-            false
-        } finally {
-            unbindExploitService(handle)
         }
     }
 
-    private fun runCommand(
-        command: List<String>,
-        timeoutSeconds: Long = COMMAND_TIMEOUT_SECONDS,
-    ): CommandResult {
-        val process = ProcessBuilder(command).redirectErrorStream(true).start()
-        val finished = process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
-        if (!finished) {
-            process.destroyForcibly()
-            process.waitFor()
-        }
-        return CommandResult(
-            code = if (finished) process.exitValue() else COMMAND_TIMEOUT_CODE,
-            output = process.inputStream.bufferedReader().use { it.readText() }.trim(),
-        )
-    }
-
-    private fun awaitDaemonSocket() {
+    private fun awaitDaemonSocket(): Boolean {
         val sock = File("/data/local/tmp/temp_su.sock")
-        val deadline = SystemClock.elapsedRealtime() + 15_000L
+        val deadline = SystemClock.elapsedRealtime() + DAEMON_SOCKET_TIMEOUT_MILLIS
         while (SystemClock.elapsedRealtime() < deadline) {
-            if (sock.exists()) return
+            if (sock.exists()) return true
             Thread.sleep(500)
         }
+        return sock.exists()
     }
 
     private fun diagnoseDaemon() {
         try {
-            val helper = File(app.applicationInfo.nativeLibraryDir, "libcve43499root.so")
+            val helper = rootShell.cveHelper
             if (!helper.exists()) {
                 appendLog("[diag] helper binary missing")
                 return
             }
-            val suCheck = runHelper(helper, "-c",
+            val suCheck = rootShell.runHelper(helper, "-c",
                 "ls -la /apex/com.android.virt/bin/su /data/local/tmp/su 2>/dev/null || echo 'not found'")
             appendLog("[diag] su binaries: ${suCheck.output.take(200)}")
 
             val sockCheck = File("/data/local/tmp/temp_su.sock")
             appendLog("[diag] socket file: ${if (sockCheck.exists()) "present" else "NOT FOUND"}")
 
-            val logCheck = runHelper(helper, "-c",
+            val logCheck = rootShell.runHelper(helper, "-c",
                 "cat /data/local/tmp/su_daemon.log 2>/dev/null || echo 'empty'")
             appendLog("[diag] daemon log: ${logCheck.output.take(300)}")
         } catch (e: Exception) {
@@ -952,9 +706,9 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
 
     fun softReboot() {
         viewModelScope.launch(Dispatchers.IO) {
-            val helper = File(app.applicationInfo.nativeLibraryDir, "libcve43499root.so")
+            val helper = rootShell.cveHelper
             if (!helper.exists()) return@launch
-            val result = runHelper(helper, "-c",
+            val result = rootShell.runHelper(helper, "-c",
                 "killall -9 system_server 2>/dev/null; true")
             appendLog("[*] Soft reboot triggered (exit ${result.code})")
         }
@@ -963,46 +717,51 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     // --- UI helpers ---
 
     private fun setPhase(phase: InstallPhase, message: String) {
-        mutableState.value = mutableState.value.copy(phase = phase, message = message)
+        mutableState.update { it.copy(phase = phase, message = message) }
         appendLog("[*] $message")
     }
 
     private fun publishLog(prefix: String, rawLog: String) {
         val sanitizedLog = PayloadResultParser.sanitizeForDisplay(rawLog)
-        mutableState.value = mutableState.value.copy(
-            log = listOf(prefix, sanitizedLog)
-                .filter(String::isNotBlank)
-                .joinToString("\n")
-                .takeLast(MAX_LOG_CHARS),
-        )
+        mutableState.update {
+            it.copy(
+                log = listOf(prefix, sanitizedLog)
+                    .filter(String::isNotBlank)
+                    .joinToString("\n")
+                    .takeLast(MAX_LOG_CHARS),
+            )
+        }
     }
 
     private fun appendLog(line: String) {
         val cleanLine = line.trim()
         if (cleanLine.isBlank()) return
-        mutableState.value = mutableState.value.copy(
-            log = (mutableState.value.log + "\n" + cleanLine)
-                .trim()
-                .takeLast(MAX_LOG_CHARS),
-        )
+        mutableState.update { current ->
+            current.copy(
+                log = (current.log + "\n" + cleanLine)
+                    .trim()
+                    .takeLast(MAX_LOG_CHARS),
+            )
+        }
     }
-
-    data class CommandResult(val code: Int, val output: String)
 
     companion object {
         private const val EXPLOIT_STALL_MILLIS = 600_000L
         private const val EXPLOIT_TOTAL_MILLIS = 1_800_000L
-        private const val MAX_LOG_CHARS = 5 * 1024 * 1024
-        private const val COMMAND_TIMEOUT_SECONDS = 90L
-        private const val COMMAND_TIMEOUT_CODE = 124
-        private const val ROOT_PROBE_TIMEOUT_SECONDS = 10L
-        private const val ROOT_ID_COMMAND = "id -u"
-        private const val SHIZUKU_CVE_SU = "/data/local/tmp/su"
-        private const val SHIZUKU_CVE_SOCKET = "/data/local/tmp/temp_su.sock"
+
+        // 256 KiB is plenty for on-screen debugging and export, while staying
+        // an order of magnitude below the binder limit and cheap to recompose.
+        private const val MAX_LOG_CHARS = 256 * 1024
+
+        // Matches ExploitService.MAX_LOG so one file-log read never exceeds
+        // a single binder transaction.
+        private const val REMOTE_FILE_LOG_LIMIT = 256_000
+
+        private const val STAGE_ATTEMPTS = 5
+        private const val VERIFY_ATTEMPTS = 10
+        private const val VERIFY_RETRY_DELAY_MILLIS = 500L
+        private const val DAEMON_SOCKET_TIMEOUT_MILLIS = 15_000L
         private val LOG_POLL_INTERVAL = 250.milliseconds
         private const val RESUKISU_PACKAGE = "com.resukisu.resukisu"
-        private const val REBOOT_COMMAND =
-            "sync; if svc power reboot || reboot; then " +
-                    "echo UNROOT_REBOOT_REQUESTED; else echo UNROOT_FAIL:reboot:${'$'}?; fi"
     }
 }
