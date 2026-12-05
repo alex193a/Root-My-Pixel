@@ -38,18 +38,15 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          # compileSdk 37 requires platform android-37
-          api-level: 37
-          cache: true
+          packages: 'platform-tools platforms;android-37.0'
 
       - name: Install NDK required by AGP 9.3.1
         # AGP 9.3.1 uses NDK 28.2.13676358 as default android.ndkVersion.
         # GitHub runners pre-install a different NDK and export ANDROID_NDK_HOME to it,
         # so install the exact version AGP wants and point ANDROID_NDK_HOME at it.
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" --install "ndk;28.2.13676358"
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "ndk;28.2.13676358"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
 
       - name: Grant execute permission for gradlew
