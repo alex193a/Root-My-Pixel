@@ -147,6 +147,7 @@ TARGETS=(
   "cheetah-BP3A.250905.014"   # Pixel 7 Pro
   "cheetah-BP4A.251205.006"   # Pixel 7 Pro
   "cheetah-CP1A.260305.018"   # Pixel 7 Pro
+  "cheetah-CP1A.260405.005"   # Pixel 7 Pro
   "panther-BP1A.250305.019"   # Pixel 7
   "panther-BP1A.250405.007.B1"   # Pixel 7
   "panther-BP3A.250905.014"   # Pixel 7
