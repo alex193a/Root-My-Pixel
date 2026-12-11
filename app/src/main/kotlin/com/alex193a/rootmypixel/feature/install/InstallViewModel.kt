@@ -9,6 +9,8 @@ import com.alex193a.rootmypixel.R
 import com.alex193a.rootmypixel.core.Result
 import com.alex193a.rootmypixel.domain.model.InstallPhase
 import com.alex193a.rootmypixel.domain.model.InstallUiState
+import com.alex193a.rootmypixel.domain.model.MissingVerdictCause
+import com.alex193a.rootmypixel.domain.model.MissingVerdictClassifier
 import com.alex193a.rootmypixel.domain.model.PayloadExecutionError
 import com.alex193a.rootmypixel.domain.model.PayloadReason
 import com.alex193a.rootmypixel.domain.model.PayloadResultError
@@ -331,22 +333,39 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 if (PayloadResultParser.hasLegacySuccessMarkers(finalLog)) {
                     return Result.Success(Unit)
                 }
-                return Result.Error(
-                    PayloadExecutionError(
-                        message = parseError ?: PayloadResultError.MISSING.message,
-                        retryable = false,
-                    ),
-                )
+                // No verdict line. If the log was cut short mid-run (payload
+                // output present, no verdict), the device most likely panicked
+                // and rebooted or the payload process died — a race that a
+                // fresh run can win, so surface a retryable crash message
+                // instead of a terminal "result is missing".
+                return when (MissingVerdictClassifier.classify(finalLog)) {
+                    MissingVerdictCause.INTERRUPTED -> Result.Error(
+                        PayloadExecutionError(
+                            message = app.getString(R.string.error_exploit_interrupted),
+                            retryable = true,
+                            reason = PayloadReason.UNKNOWN,
+                        ),
+                    )
+                    else -> Result.Error(
+                        PayloadExecutionError(
+                            message = parseError ?: PayloadResultError.MISSING.message,
+                            retryable = false,
+                        ),
+                    )
+                }
             }
             if (!outcome.success) {
                 appendLog(
                     "[-] payload reason=${outcome.reason.name} stage=${outcome.stage} " +
                         "attempts=${outcome.attempts} retryable=${outcome.retryable}",
                 )
-                val message = if (outcome.reason == PayloadReason.ROUTE_DISABLED) {
-                    app.getString(R.string.error_route_disabled)
-                } else {
-                    "Payload failed: ${outcome.reason.name}"
+                val message = when (outcome.reason) {
+                    PayloadReason.ROUTE_DISABLED ->
+                        app.getString(R.string.error_route_disabled)
+                    PayloadReason.CFI_STAGE_FAILED ->
+                        app.getString(R.string.error_cfi_stage, outcome.stage)
+                    else ->
+                        app.getString(R.string.error_payload_failed, outcome.reason.name)
                 }
                 return Result.Error(
                     PayloadExecutionError(
@@ -367,6 +386,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             }
             return Result.Success(Unit)
         } finally {
+            persistLogNow()
             rootShell.unbindExploitService(handle)
         }
     }
@@ -731,6 +751,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                     .takeLast(MAX_LOG_CHARS),
             )
         }
+        scheduleLogPersist()
     }
 
     private fun appendLog(line: String) {
@@ -743,7 +764,40 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                     .takeLast(MAX_LOG_CHARS),
             )
         }
+        scheduleLogPersist()
     }
+
+    // --- Log persistence (survives an app death / device reboot) ---
+
+    private val logFile: File by lazy { File(app.filesDir, "last-exploit.log") }
+    private var logPersistJob: Job? = null
+    @Volatile private var lastPersistedLog: String = ""
+
+    /**
+     * Coalesce log writes: the binder poll fires every 250 ms, so persisting on
+     * every update would thrash flash. A short trailing debounce writes the
+     * latest buffer once updates settle; [persistLogNow] forces a final write.
+     */
+    private fun scheduleLogPersist() {
+        if (logPersistJob?.isActive == true) return
+        logPersistJob = viewModelScope.launch(Dispatchers.IO) {
+            delay(LOG_PERSIST_DEBOUNCE_MILLIS)
+            persistLogNow()
+        }
+    }
+
+    private fun persistLogNow() {
+        val snapshot = mutableState.value.log
+        if (snapshot == lastPersistedLog) return
+        runCatching {
+            logFile.writeText(snapshot)
+            lastPersistedLog = snapshot
+        }
+    }
+
+    /** Absolute path of the persisted log, surfaced so a tester can pull it
+     * after a reboot (the in-memory log is lost if the app process dies). */
+    fun persistedLogPath(): String = logFile.absolutePath
 
     companion object {
         private const val EXPLOIT_STALL_MILLIS = 600_000L
@@ -752,6 +806,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         // 256 KiB is plenty for on-screen debugging and export, while staying
         // an order of magnitude below the binder limit and cheap to recompose.
         private const val MAX_LOG_CHARS = 256 * 1024
+        private const val LOG_PERSIST_DEBOUNCE_MILLIS = 400L
 
         // Matches ExploitService.MAX_LOG so one file-log read never exceeds
         // a single binder transaction.

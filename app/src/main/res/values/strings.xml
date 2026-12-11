@@ -95,6 +95,9 @@
     <string name="error_payload_exit">Exploit exited with code %1$d%2$s</string>
     <string name="error_success_marker">Exploit did not report success</string>
     <string name="error_route_disabled">This payload version does not safely support the device\'s kernel 5.10. No kernel attempt was performed, and retrying the same payload will not change the result.</string>
+    <string name="error_exploit_interrupted">The exploit stopped without reporting a result. If the phone rebooted by itself, that was a kernel panic during the attempt. You can retry.</string>
+    <string name="error_cfi_stage">The exploit lost the kernel race (stage %1$s). This is usually a timing issue — retrying may succeed.</string>
+    <string name="error_payload_failed">Payload failed: %1$s</string>
     <string name="error_ksu_stage">Failed to stage ksud: %1$s</string>
     <string name="error_ksu_verify">ReSukiSU verification failed after late-load (exit %1$d): %2$s</string>
     <string name="error_shizuku_required">Shizuku is required. Install Shizuku from Google Play and grant permissions to Root My Pixel.</string>

@@ -60,6 +60,59 @@ data class PayloadExecutionError(
     val reason: PayloadReason? = null,
 ) : Error
 
+/**
+ * What the end of an exploit log tells us when the payload never emitted a
+ * verdict (no structured result line and no `pipe-physrw-summary`). The app
+ * polls the payload log over binder, so a device that panics/reboots mid-run
+ * or a payload process that dies abruptly leaves the log cut off at the last
+ * line printed before the failure — indistinguishable, by content alone, from
+ * a still-running exploit. Distinguishing these cases matters because the
+ * retry affordance and the message shown to the user differ.
+ */
+enum class MissingVerdictCause {
+    /** Log is blank: the payload produced no output at all. Not enough
+     * evidence to claim a crash; keep fail-closed behaviour. */
+    NO_OUTPUT,
+
+    /** Log has payload output but ends before any verdict line: the run was
+     * cut short (kernel panic / spontaneous reboot, or the payload process
+     * died). A fresh run may win the race, so retry is worthwhile. */
+    INTERRUPTED,
+}
+
+object MissingVerdictClassifier {
+    /** A verdict is any structured result line or the plain summary every
+     * payload build prints at the end of a run (success or clean failure). */
+    private val VERDICT_MARKERS = listOf(
+        "RMP_PAYLOAD_RESULT:v1",
+        "RUN_END",
+        "pipe-physrw-summary",
+    )
+
+    /**
+     * @param rawLog the final payload log (already tail-bounded by the caller).
+     * @return [MissingVerdictCause.NO_OUTPUT] when the log carries no payload
+     * output, [MissingVerdictCause.INTERRUPTED] when it has output but no
+     * verdict line, or null when a verdict is present (nothing to classify).
+     */
+    fun classify(rawLog: String): MissingVerdictCause? {
+        val clean = PayloadResultParser.sanitizeForDisplay(rawLog)
+        val hasVerdict = VERDICT_MARKERS.any { clean.contains(it) }
+        if (hasVerdict) return null
+        // `RMP_EXEC_EXIT:` is appended by the app's own log-tail command, not
+        // by the payload, so it must not count as payload output.
+        val payloadLines = clean.lineSequence()
+            .map(String::trim)
+            .filter { it.isNotEmpty() && !it.startsWith("RMP_EXEC_EXIT:") }
+            .toList()
+        return if (payloadLines.isEmpty()) {
+            MissingVerdictCause.NO_OUTPUT
+        } else {
+            MissingVerdictCause.INTERRUPTED
+        }
+    }
+}
+
 object PayloadResultParser {
     private const val RESULT_PREFIX = "RMP_PAYLOAD_RESULT:v1"
     private const val LEGACY_PREFIX = "RUN_END"

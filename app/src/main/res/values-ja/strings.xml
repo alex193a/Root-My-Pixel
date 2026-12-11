@@ -105,6 +105,9 @@
     <string name="error_payload_exit">exploit が終了コード %1$d で終了しました%2$s</string>
     <string name="error_success_marker">exploit が成功を報告しませんでした</string>
     <string name="error_route_disabled">このバージョンのペイロードは端末の kernel 5.10 を安全にサポートしていません。カーネルへの試行は実行されておらず、同じペイロードを再試行しても結果は変わりません。</string>
+    <string name="error_exploit_interrupted">エクスプロイトが結果を報告せずに停止しました。端末が自動的に再起動した場合は、試行中にカーネルパニックが発生したことを意味します。再試行できます。</string>
+    <string name="error_cfi_stage">エクスプロイトがカーネルの競合に敗れました（ステージ %1$s）。通常はタイミングの問題です。再試行で成功する場合があります。</string>
+    <string name="error_payload_failed">ペイロードが失敗しました: %1$s</string>
     <string name="error_ksu_stage">ksud の配置に失敗しました: %1$s</string>
     <string name="error_ksu_verify">late-load 後の ReSukiSU 検証に失敗しました (終了コード %1$d): %2$s</string>
     <string name="error_shizuku_required">Shizuku が必要です。Google Play から Shizuku をインストールし、Root My Pixel に権限を許可してください。</string>
