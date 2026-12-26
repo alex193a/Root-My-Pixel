@@ -26,7 +26,7 @@ import kotlin.concurrent.thread
 class RootShellManager(private val app: Application) {
 
     enum class RootTransport(val label: String) {
-        AppSu("ReSukiSU app su"),
+        AppSu("KernelSU Next app su"),
         AppCveHelper("current-install CVE helper"),
         ShizukuCveSu("current-install CVE su via Shizuku"),
     }
@@ -219,7 +219,7 @@ class RootShellManager(private val app: Application) {
 
         runCatching { runCommand(listOf("su", "-c", script)) }
             .getOrNull()
-            ?.let { parseAttempt("ReSukiSU app su", it) }
+            ?.let { parseAttempt("KernelSU Next app su", it) }
             ?.let { return it }
 
         val helper = cveHelper

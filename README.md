@@ -1,12 +1,12 @@
 # Root My Pixel
 
-**Root My Pixel** is an Android application designed to automate root access on **Google Pixel** devices leveraging the **NebuSec IonStack** exploit (CVE-2026-43499) and **CVE-2026-98260** standalone timer payloads adapted from **[alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer)**, and integrating **ReSukiSU / KernelSU**.
+**Root My Pixel** is an Android application designed to automate root access on **Google Pixel** devices leveraging the **NebuSec IonStack** exploit (CVE-2026-43499) and **CVE-2026-98260** standalone timer payloads adapted from **[alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer)**, and integrating **KernelSU Next**.
 
 ---
 
 ## CVE-2026-98260 standalone payloads (CP4A.261205 builds)
 
-For builds where CVE-2026-43499 is already patched, Root My Pixel also ships standalone CVE-2026-98260 payloads. They are static executables derived from [alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer), executed by the native helper through `--run-standalone`; the root worker installs the embedded `su` daemon and the app then continues with the normal ReSukiSU late-load flow.
+For builds where CVE-2026-43499 is already patched, Root My Pixel also ships standalone CVE-2026-98260 payloads. They are static executables derived from [alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer), executed by the native helper through `--run-standalone`; the root worker installs the embedded `su` daemon and the app then continues with the normal KernelSU Next late-load flow.
 
 | Devices | Codename(s) | Build | Kernel | Payload asset | Status |
 |---|---|---|---|---|---|
@@ -23,7 +23,7 @@ The Pixel 11 payload supports the order-0 `posix_timers_cache` slab layout used 
 
 ## How the Application Works
 
-Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one tap.
+Root My Pixel lets you *temporarily* gain root access with KernelSU Next in just one tap.
 
 ### Installation Workflow
 
@@ -39,11 +39,11 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
    - Precompiled binary payloads (`.so` for CVE-2026-43499, standalone executables for CVE-2026-98260) corresponding to each supported build and the native helper tool (`libcve43499root.so`) are extracted from APK assets to `/data/local/tmp`.
    - The IonStack exploit (CVE-2026-43499) or a CVE-2026-98260 standalone timer payload is executed to establish a local root daemon socket (`temp_su.sock`), acquiring full `root` privileges.
 
-4. **KernelSU / ReSukiSU Integration**
+4. **KernelSU Next Integration**
    - Staging of the `ksud` binary matching the device's Kernel Module Interface (KMI, e.g., `android15-6.6`).
-   - The app triggers the KernelSU **late-load** mechanism (`ksud late-load --kmi <kmi>`).
-   - Verifies KernelSU through its UAPI, with `ksud debug info` and `/proc/modules` as compatibility fallbacks.
-   - Registers the installed ReSukiSU Manager only after validating its production APK signature.
+   - The app triggers the KernelSU Next **late-load** mechanism (`ksud late-load --kmi <kmi> --package-name com.rifsxd.ksunext`).
+   - Verifies KernelSU Next through its UAPI, with `ksud debug info` and `/proc/modules` as compatibility fallbacks.
+   - Checks that the KernelSU Next Manager app (`com.rifsxd.ksunext`) is installed to manage root permissions.
 
 5. **User Interface & Management Tools**
    - Real-time live log progress monitoring.
@@ -1645,7 +1645,7 @@ The seven 6.1 kernel Images are the same as the Pixel 9 series, already verified
 
 1. A supported Google Pixel device listed in the table above.
 2. **Shizuku** installed and running via ADB (`adb shell sh /sdcard/Android/data/rikka.shizuku/starter.sh` or Wireless Debugging).
-3. **ReSukiSU Manager** installed on the device to manage root permissions granted to apps.
+3. **[KernelSU Next Manager](https://github.com/KernelSU-Next/KernelSU-Next/releases/latest)** installed on the device to manage root permissions granted to apps.
 
 ---
 
@@ -1682,4 +1682,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Exploit: [NebuSec IonStack](https://github.com/NebuSec/CyberMeowfia)
 - CVE-2026-98260 timer payloads: [alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer)
 - App architecture: Inspired and adapted from [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy)
-- ReSukiSU (https://github.com/ReSukiSU/ReSukiSU)
+- KernelSU Next (https://github.com/KernelSU-Next/KernelSU-Next)

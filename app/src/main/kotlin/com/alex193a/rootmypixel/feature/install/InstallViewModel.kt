@@ -222,7 +222,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                         if (rootTransport != null) {
                             "[+] Unroot root transport verified: ${rootTransport.label}"
                         } else {
-                            "[!] No usable root transport for Unroot; grant this app root in ReSukiSU Manager"
+                            "[!] No usable root transport for Unroot; grant this app root in KernelSU Next Manager"
                         },
                     )
                 }
@@ -410,7 +410,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         diagnoseDaemon()
 
         // 2. Stage ksud via daemon root (cp + chmod + chown)
-        appendLog("[*] Staging ReSukiSU binary...")
+        appendLog("[*] Staging KernelSU Next binary...")
         val stageCmd = "cp '$ksudSource' $ksudDest && chmod 755 $ksudDest && " +
             "chown root:root $ksudDest"
         var stageSuccess = false
@@ -420,7 +420,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 val verify = rootShell.runHelper(helper, "-c", "ls -la $ksudDest")
                 if (verify.output.contains("rwxr-xr-x") ||
                     verify.output.contains("-rwxr-xr-x")) {
-                    appendLog("ReSukiSU staged: ${verify.output.trim()}")
+                    appendLog("KernelSU Next staged: ${verify.output.trim()}")
                     stageSuccess = true
                     break
                 }
@@ -433,20 +433,20 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         }
 
         // 3. Execute late-load via daemon root
-        appendLog("[*] Triggering KernelSU late-load (kmi=${payloads.kmi})...")
+        appendLog("[*] Triggering KernelSU Next late-load (kmi=${payloads.kmi})...")
         val lateResult = rootShell.runHelper(helper, "-c",
-            "$ksudDest late-load --kmi ${payloads.kmi}")
+            "$ksudDest late-load --kmi ${payloads.kmi} --package-name $KERNELSU_NEXT_PACKAGE")
         if (lateResult.output.isNotBlank()) {
             appendLog(lateResult.output.take(2000))
         }
 
-        // 4. Verify the driver itself. ReSukiSU LKM mode does not create the
+        // 4. Verify the driver itself. KernelSU Next LKM mode does not create the
         // legacy filesystem paths that were previously probed here.
         verifyKernelSuLoaded(helper, ksudDest, lateResult)
 
-        // 5. Register only a known ReSukiSU production manager signature.
-        // Package name alone is not a sufficient trust boundary for a root manager.
-        registerManager(helper, ksudDest)
+        // 5. KernelSU Next uses the manager package configured by late-load;
+        // report whether the matching manager app is installed.
+        registerManager()
 
         appendLog(app.getString(R.string.log_ksu_control_verified))
     }
@@ -511,71 +511,19 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         )
     }
 
-    private fun registerManager(helper: File, ksudDest: String) {
+    private fun registerManager() {
         val apkPath = runCatching {
             app.packageManager.getApplicationInfo(
-                RESUKISU_PACKAGE,
+                KERNELSU_NEXT_PACKAGE,
                 PackageManager.ApplicationInfoFlags.of(0),
             ).sourceDir
         }.getOrNull()
 
         if (apkPath.isNullOrBlank()) {
-            appendLog("[!] ReSukiSU manager not installed — skipping registration")
+            appendLog("[!] KernelSU Next Manager not installed — install it to manage root permissions")
             return
         }
-
-        appendLog("[*] Verifying the installed ReSukiSU manager signature...")
-        val signatureResult = rootShell.runHelper(
-            helper,
-            "-c",
-            "$ksudDest debug get-sign ${rootShell.shellQuote(apkPath)}",
-        )
-        if (signatureResult.code != 0) {
-            appendLog(
-                "[!] Manager signature verification failed (${signatureResult.code}): " +
-                    signatureResult.output.ifBlank { "no output" }.take(200),
-            )
-            return
-        }
-
-        val signature = KernelSuInstallChecks.parseManagerSignature(signatureResult.output)
-        if (signature == null || !KernelSuInstallChecks.isTrustedManagerSignature(signature)) {
-            appendLog(
-                "[!] Installed manager signature is not trusted; registration skipped: " +
-                    signatureResult.output.ifBlank { "unrecognised output" }.take(200),
-            )
-            return
-        }
-
-        appendLog("[*] Registering the ReSukiSU manager with the module...")
-        val setResult = rootShell.runHelper(
-            helper,
-            "-c",
-            "$ksudDest kernel dynamic-manager set ${signature.size} ${signature.hash}",
-        )
-        if (setResult.code != 0) {
-            appendLog(
-                "[!] Manager registration failed (${setResult.code}): " +
-                    setResult.output.ifBlank { "no output" }.take(200),
-            )
-            return
-        }
-
-        val getResult = rootShell.runHelper(helper, "-c", "$ksudDest kernel dynamic-manager get")
-        val registeredSignature = if (getResult.code == 0) {
-            KernelSuInstallChecks.parseManagerSignature(getResult.output)
-        } else {
-            null
-        }
-        if (registeredSignature != signature) {
-            appendLog(
-                "[!] Manager registration could not be confirmed (${getResult.code}): " +
-                    getResult.output.ifBlank { "no output" }.take(200),
-            )
-            return
-        }
-
-        appendLog("[+] ReSukiSU manager registered and verified")
+        appendLog("[+] KernelSU Next Manager installed ($KERNELSU_NEXT_PACKAGE)")
     }
 
     fun refreshUnrootAvailability() {
@@ -593,7 +541,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 rootTransport?.let {
                     "[+] Unroot root transport verified: ${it.label}"
                 }
-                    ?: "[!] No usable root transport for Unroot; grant this app root in ReSukiSU Manager",
+                    ?: "[!] No usable root transport for Unroot; grant this app root in KernelSU Next Manager",
             )
         }
     }
@@ -818,6 +766,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         private const val VERIFY_RETRY_DELAY_MILLIS = 500L
         private const val DAEMON_SOCKET_TIMEOUT_MILLIS = 15_000L
         private val LOG_POLL_INTERVAL = 250.milliseconds
-        private const val RESUKISU_PACKAGE = "com.resukisu.resukisu"
+        private const val KERNELSU_NEXT_PACKAGE = "com.rifsxd.ksunext"
     }
 }

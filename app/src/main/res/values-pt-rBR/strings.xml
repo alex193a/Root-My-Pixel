@@ -7,16 +7,16 @@
     <string name="status_checking">Verificando a compatibilidade do dispositivo…</string>
     <string name="status_not_installed">Dispositivo compatível  -  pronto para instalar</string>
     <string name="status_support_failed">Dispositivo não compatível</string>
-    <string name="status_ksu_active">O ReSukiSU está ativo</string>
+    <string name="status_ksu_active">O KernelSU Next está ativo</string>
     <string name="shikuzu_shell_active">Shizuku conectado e ativo</string>
     <string name="shikuzu_shell_not_active">Shizuku não conectado  -  o exploit vai falhar</string>
     <string name="developed_by">DESENVOLVIDO POR</string>
-    <string name="missing_manager_title">ReSukiSU Manager não instalado</string>
-    <string name="missing_manager_description">Você precisa do app ReSukiSU Manager para gerenciar as permissões de root</string>
+    <string name="missing_manager_title">KernelSU Next Manager não instalado</string>
+    <string name="missing_manager_description">Você precisa do app KernelSU Next Manager para gerenciar as permissões de root</string>
 
     <!-- Actions -->
-    <string name="action_install">Instalar o ReSukiSU</string>
-    <string name="action_reinstall">Reinstalar o ReSukiSU</string>
+    <string name="action_install">Instalar o KernelSU Next</string>
+    <string name="action_reinstall">Reinstalar o KernelSU Next</string>
     <string name="action_unroot">Remover root e reiniciar</string>
     <string name="action_retry">Tentar novamente</string>
     <string name="action_close">Fechar</string>
@@ -28,7 +28,7 @@
     <string name="action_cancel">Cancelar</string>
     <string name="unroot_dialog_title">Remover o root?</string>
     <string name="unroot_dialog_message">Isso vai remover todos os arquivos temporários do exploit, excluir os dados do KernelSU (/data/adb) e reiniciar o dispositivo para restaurar totalmente o estado original do kernel.</string>
-    <string name="unroot_root_access_required">Conceda acesso root ao Root My Pixel no ReSukiSU Manager, ou execute a instalação novamente para restaurar o shell root temporário.</string>
+    <string name="unroot_root_access_required">Conceda acesso root ao Root My Pixel no KernelSU Next Manager, ou execute a instalação novamente para restaurar o shell root temporário.</string>
     <string name="status_unrooting">Fazendo a limpeza e reiniciando…</string>
     <string name="status_unroot_incomplete">Limpeza incompleta  -  aguardando sua decisão</string>
     <string name="unroot_incomplete_title">Alguns itens não foram removidos</string>
@@ -42,7 +42,7 @@
     <string name="unroot_issue_selinux">Modo enforcing do SELinux</string>
     <string name="unroot_issue_cve_app">Payload do exploit</string>
     <string name="unroot_issue_cve_root">Auxiliar de root</string>
-    <string name="unroot_issue_ksud">Carregador do ReSukiSU</string>
+    <string name="unroot_issue_ksud">Carregador do KernelSU Next</string>
     <string name="unroot_issue_exploit_logs">Logs temporários do exploit</string>
     <string name="unroot_issue_root_transport_files">Cliente e socket root temporários</string>
     <string name="unroot_issue_reboot">Solicitação de reinício do sistema</string>
@@ -50,7 +50,7 @@
     <string name="copied_to_clipboard">Log copiado para a área de transferência</string>
 
     <!-- Install screen -->
-    <string name="install_title">Instalar o ReSukiSU</string>
+    <string name="install_title">Instalar o KernelSU Next</string>
     <string name="install_keep_open">Mantenha o app aberto durante a instalação</string>
     <string name="install_live_progress">Progresso ao vivo</string>
     <string name="install_preparing">Preparando…</string>
@@ -60,33 +60,33 @@
     <string name="phase_ready">Pronto para instalar</string>
     <string name="phase_downloading">Baixando o payload…</string>
     <string name="phase_exploiting">Executando o exploit…</string>
-    <string name="phase_loading_ksu">Carregando o módulo ReSukiSU…</string>
+    <string name="phase_loading_ksu">Carregando o módulo KernelSU Next…</string>
     <string name="phase_installed">Instalação concluída</string>
     <string name="phase_failed">Falha na instalação</string>
 
     <!-- Status messages -->
     <string name="status_downloading">Extraindo payloads do APK…</string>
     <string name="status_exploit">Executando o exploit do kernel…</string>
-    <string name="status_loading_ksu">Carregando o módulo ReSukiSU…</string>
+    <string name="status_loading_ksu">Carregando o módulo KernelSU Next…</string>
     <string name="status_install_failed">Falha na instalação</string>
 
     <!-- Steps -->
     <string name="step_support_title">Verificar suporte</string>
     <string name="step_support_detail">Verificar a compatibilidade do dispositivo</string>
     <string name="step_download_title">Extrair payload</string>
-    <string name="step_download_detail">Extrair os binários do exploit e do ReSukiSU incluídos</string>
+    <string name="step_download_detail">Extrair os binários do exploit e do KernelSU Next incluídos</string>
     <string name="step_exploit_title">Executar exploit</string>
     <string name="step_exploit_detail">Obter acesso root temporário</string>
-    <string name="step_ksu_title">Carregar o ReSukiSU</string>
-    <string name="step_ksu_detail">Instalar o módulo de kernel do ReSukiSU</string>
+    <string name="step_ksu_title">Carregar o KernelSU Next</string>
+    <string name="step_ksu_detail">Instalar o módulo de kernel do KernelSU Next</string>
 
     <!-- Log messages -->
     <string name="log_profile">Perfil correspondente: %1$s</string>
     <string name="log_download_verified">Payloads extraídos com sucesso</string>
     <string name="log_bootstrap_root">Bootstrap do root concluído</string>
-    <string name="log_ksu_staged">Binário do ReSukiSU preparado</string>
-    <string name="log_ksu_control_verified">Interface de controle do ReSukiSU verificada</string>
-    <string name="log_install_complete">Instalação concluída  -  o ReSukiSU está ativo</string>
+    <string name="log_ksu_staged">Binário do KernelSU Next preparado</string>
+    <string name="log_ksu_control_verified">Interface de controle do KernelSU Next verificada</string>
+    <string name="log_install_complete">Instalação concluída  -  o KernelSU Next está ativo</string>
 
     <!-- Errors -->
     <string name="error_helper_unavailable">Auxiliar nativo indisponível</string>
@@ -99,7 +99,7 @@
     <string name="error_cfi_stage">O exploit perdeu a corrida do kernel (estágio %1$s). Geralmente é uma questão de timing — tentar novamente pode funcionar.</string>
     <string name="error_payload_failed">Payload falhou: %1$s</string>
     <string name="error_ksu_stage">Falha ao preparar o ksud: %1$s</string>
-    <string name="error_ksu_verify">A verificação do ReSukiSU falhou após o carregamento tardio (saída %1$d): %2$s</string>
+    <string name="error_ksu_verify">A verificação do KernelSU Next falhou após o carregamento tardio (saída %1$d): %2$s</string>
     <string name="error_shizuku_required">O Shizuku é obrigatório. Instale o Shizuku pela Google Play e conceda as permissões ao Root My Pixel.</string>
     <string name="error_boot_id">Não foi possível ler o ID de boot</string>
     <string name="error_receipt">Não foi possível persistir o recibo de instalação</string>

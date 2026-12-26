@@ -118,7 +118,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
             try {
                 mutableReSukiSuInstalled.value = app.packageManager
-                    .getLaunchIntentForPackage(RESUKISU_PACKAGE) != null
+                    .getLaunchIntentForPackage(KERNELSU_NEXT_PACKAGE) != null
                 val kernelSuStatus = NativeProbe.kernelSuStatus()
                 val probe = NativeProbe.run()
                 if (kernelSuStatus.isActive) {
@@ -329,6 +329,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     companion object {
         private const val SHIZUKU_PERMISSION_CODE = 101
         private const val UPTIME_THRESHOLD_MS = 5 * 60 * 1000L // 5 minutes
-        private const val RESUKISU_PACKAGE = "com.resukisu.resukisu"
+        private const val KERNELSU_NEXT_PACKAGE = "com.rifsxd.ksunext"
     }
 }
