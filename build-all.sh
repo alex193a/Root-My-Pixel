@@ -17,6 +17,16 @@ PAYLOADS="$ROOT/Root-My-Pixel-Payloads"
 APP="$ROOT/app"
 JNILIBS="$APP/src/main/jniLibs/arm64-v8a"
 ASSETS="$APP/src/main/assets/exploits"
+ASSETS98260="$APP/src/main/assets/exploits98260"
+# CVE-2026-98260 standalone timer payload profiles (static PIE executables,
+# one binary per Pixel kernel family, built by `make pixel-timer-98260`).
+PROFILES_98260=(
+  "husky"      # Pixel 8 Pro (kernel 6.1)
+  "pixel9"     # Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold / 9a
+  "stallion"   # Pixel 10a (kernel 6.1)
+  "pixel10"    # Pixel 10 / 10 Pro / 10 Pro XL / 10 Pro Fold (kernel 6.12)
+  "pixel11"    # Pixel 11 / 11 Pro / 11 Pro XL / 11 Pro Fold (kernel 6.12)
+)
 
 # ── NDK detection ───────────────────────────────────────────
 if [ -z "${ANDROID_NDK_HOME:-}" ]; then
@@ -219,7 +229,7 @@ TARGETS=(
 )
 
 echo ""
-echo "═══ Step 1/3: Build native helper (libcve43499root.so) ═══"
+echo "═══ Step 1/4: Build native helper (libcve43499root.so) ═══"
 echo ""
 mkdir -p "$JNILIBS"
 $CC -fPIE -pie -O2 -g0 -Wall -Wextra \
@@ -230,7 +240,7 @@ strings "$JNILIBS/libcve43499root.so" | grep -q "run-payload" && \
   echo "  ✓ --run-payload supported" || echo "  ✗ --run-payload MISSING"
 
 echo ""
-echo "═══ Step 2/3: Build exploit payloads ═══"
+echo "═══ Step 2/4: Build exploit payloads ═══"
 echo ""
 for TARGET in "${TARGETS[@]}"; do
   echo "--- $TARGET ---"
@@ -248,7 +258,24 @@ for TARGET in "${TARGETS[@]}"; do
 done
 
 echo ""
-echo "═══ Step 3/3: Build APK ═══"
+echo "═══ Step 3/4: Build CVE-2026-98260 standalone payloads ═══"
+echo ""
+mkdir -p "$ASSETS98260"
+# -B forces a rebuild for the same reason as Step 2.
+make -C "$PAYLOADS" ANDROID_NDK_HOME="$ANDROID_NDK_HOME" -B pixel-timer-98260
+for PROFILE in "${PROFILES_98260[@]}"; do
+  SRC="$PAYLOADS/build/98260/libtimer_$PROFILE.so"
+  if [ -f "$SRC" ]; then
+    cp "$SRC" "$ASSETS98260/libtimer_$PROFILE.so"
+    echo "  OK: $ASSETS98260/libtimer_$PROFILE.so ($(stat -f%z "$SRC" 2>/dev/null || stat -c%s "$SRC") bytes)"
+  else
+    echo "  FAILED: libtimer_$PROFILE.so (missing $SRC)"
+    exit 1
+  fi
+done
+
+echo ""
+echo "═══ Step 4/4: Build APK ═══"
 echo ""
 cd "$ROOT"
 ./gradlew assembleDebug
