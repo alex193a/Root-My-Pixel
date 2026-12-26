@@ -1773,7 +1773,7 @@
       "codename": "cheetah",
       "kernelRelease": "6.1.145-android14-11-gfa1d6308d1fe-ab14691759",
       "buildDisplay": "CP1A.260405.005",
-      "exploitAsset": "exploits/cheetah-CP1A.260305.018.so",
+      "exploitAsset": "exploits/cheetah-CP1A.260405.005.so",
       "kmi": "android14-6.1"
     },
     {
