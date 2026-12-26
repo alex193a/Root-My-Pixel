@@ -164,6 +164,49 @@ class RootShellManager(private val app: Application) {
 
     // --- Root transports ---
 
+    /**
+     * Runs [command] as root over the best transport that answers: KernelSU
+     * Next's `su` first, then the current-install CVE helper (which reaches the
+     * temporary root daemon over /data/local/tmp/temp_su.sock).
+     */
+    fun runRootCommand(command: String): CommandResult? {
+        val suResult = runCatching { runCommand(listOf("su", "-c", command)) }.getOrNull()
+        if (suResult != null && suResult.code == 0) return suResult
+
+        val helper = cveHelper
+        val helperResult = if (helper.exists()) {
+            runCatching { runCommand(listOf(helper.absolutePath, "-c", command)) }.getOrNull()
+        } else {
+            null
+        }
+        return if (helperResult != null && helperResult.code == 0) helperResult else helperResult ?: suResult
+    }
+
+    /**
+     * Restarts the system server to apply a soft reboot. KernelSU Next's `su`
+     * handles the post-install case; the CVE helper still works on installs
+     * that have not (or not yet) granted this app root.
+     */
+    fun softReboot(): CommandResult? = runRootCommand(SOFT_REBOOT_COMMAND)
+
+    /**
+     * Tears down the temporary root transport left by the exploit: the daemon
+     * socket, the embedded su client and the daemon log are deleted and the
+     * daemon process (`su --umh <uid>`) is stopped. KernelSU Next serves root
+     * through its own `su`, so the transport is only needed during install.
+     */
+    fun cleanupTempRoot(onLog: (String) -> Unit): Boolean {
+        val command = "rm -f $SHIZUKU_CVE_SOCKET $SHIZUKU_CVE_SU $TEMP_SU_DAEMON_LOG; " +
+            "pkill -f ${shellQuote(TEMP_SU_DAEMON_PATTERN)} >/dev/null 2>&1; true"
+        val result = runRootCommand(command)
+        val ok = result?.code == 0
+        onLog(
+            if (ok) "[+] Temporary root transport removed"
+            else "[!] Temporary root transport cleanup failed (exit ${result?.code ?: -1})",
+        )
+        return ok
+    }
+
     fun findAvailableRootTransport(): RootTransport? {
         val suResult = runCatching {
             runCommand(listOf("su", "-c", ROOT_ID_COMMAND), ROOT_PROBE_TIMEOUT_SECONDS)
@@ -314,6 +357,9 @@ class RootShellManager(private val app: Application) {
         const val ROOT_ID_COMMAND = "id -u"
         const val SHIZUKU_CVE_SU = "/data/local/tmp/su"
         const val SHIZUKU_CVE_SOCKET = "/data/local/tmp/temp_su.sock"
+        const val TEMP_SU_DAEMON_LOG = "/data/local/tmp/su_daemon.log"
+        const val SOFT_REBOOT_COMMAND = "killall -9 system_server 2>/dev/null; true"
+        private const val TEMP_SU_DAEMON_PATTERN = "su --umh"
         const val REBOOT_COMMAND =
             "sync; if svc power reboot || reboot; then " +
                 "echo UNROOT_REBOOT_REQUESTED; else echo UNROOT_FAIL:reboot:${'$'}?; fi"

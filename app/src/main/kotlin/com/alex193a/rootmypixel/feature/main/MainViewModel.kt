@@ -213,14 +213,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun softReboot() {
         viewModelScope.launch(Dispatchers.IO) {
-            val helper = rootShell.cveHelper
-            if (!helper.exists()) return@launch
-
             try {
-                val result = rootShell.runCommand(
-                    listOf(helper.absolutePath, "-c", "killall -9 system_server 2>/dev/null; true"),
-                )
-                android.util.Log.i("RootMyPixel", "[softReboot] ${result.output}")
+                val result = rootShell.softReboot()
+                android.util.Log.i("RootMyPixel", "[softReboot] ${result?.output}")
             } catch (_: Exception) {
             }
         }

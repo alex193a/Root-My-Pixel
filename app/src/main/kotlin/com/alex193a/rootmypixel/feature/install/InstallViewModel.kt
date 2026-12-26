@@ -449,6 +449,12 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         registerManager()
 
         appendLog(app.getString(R.string.log_ksu_control_verified))
+
+        // 6. KernelSU Next now serves root: drop the temporary root transport
+        // (daemon socket, embedded su client, daemon log and process) so it
+        // does not outlive the install and stay detectable.
+        appendLog("[*] Removing temporary root transport...")
+        rootShell.cleanupTempRoot(::appendLog)
     }
 
     private fun verifyKernelSuLoaded(
@@ -675,11 +681,8 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
 
     fun softReboot() {
         viewModelScope.launch(Dispatchers.IO) {
-            val helper = rootShell.cveHelper
-            if (!helper.exists()) return@launch
-            val result = rootShell.runHelper(helper, "-c",
-                "killall -9 system_server 2>/dev/null; true")
-            appendLog("[*] Soft reboot triggered (exit ${result.code})")
+            val result = rootShell.softReboot()
+            appendLog("[*] Soft reboot triggered (exit ${result?.code ?: -1})")
         }
     }
 
