@@ -100,7 +100,7 @@ class RootShellManager(private val app: Application) {
     )
         .daemon(false)
         .processNameSuffix("exploit_service")
-        .version(1)
+        .version(2)
 
     // --- Process execution ---
 

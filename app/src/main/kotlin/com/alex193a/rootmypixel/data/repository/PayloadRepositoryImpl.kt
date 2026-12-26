@@ -144,7 +144,14 @@ class PayloadRepositoryImpl(
         }
 
         onProgress("Payloads ready")
-        return Result.Success(VerifiedPayloads(exploit = exploitFile, kernelSu = ksudFile, kmi = profile.kmi))
+        return Result.Success(
+            VerifiedPayloads(
+                exploit = exploitFile,
+                kernelSu = ksudFile,
+                kmi = profile.kmi,
+                payloadKind = profile.payloadKind,
+            )
+        )
     }
 
     override suspend fun loadTargets(): Result<List<TargetProfile>, PayloadError> {

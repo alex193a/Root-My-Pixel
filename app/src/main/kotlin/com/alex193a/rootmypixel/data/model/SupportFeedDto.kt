@@ -1,5 +1,6 @@
 package com.alex193a.rootmypixel.data.model
 
+import com.alex193a.rootmypixel.domain.model.PayloadKind
 import kotlinx.serialization.Serializable
 
 /**
@@ -18,4 +19,6 @@ data class BundledProfileDto(
     val buildDisplay: String,
     val exploitAsset: String,
     val kmi: String,
+    val cve: String = "CVE-2026-43499",
+    val payloadKind: PayloadKind = PayloadKind.APP_PAYLOAD,
 )

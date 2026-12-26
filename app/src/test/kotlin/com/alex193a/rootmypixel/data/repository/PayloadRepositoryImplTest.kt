@@ -4,7 +4,9 @@ import android.content.ContextWrapper
 import com.alex193a.rootmypixel.core.Result
 import com.alex193a.rootmypixel.data.datasource.PayloadLocalDataSource
 import com.alex193a.rootmypixel.data.model.BundledProfileDto
+import com.alex193a.rootmypixel.data.model.toDomain
 import com.alex193a.rootmypixel.domain.model.DeviceSnapshot
+import com.alex193a.rootmypixel.domain.model.PayloadKind
 import com.alex193a.rootmypixel.domain.repository.PayloadError
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -147,6 +149,46 @@ class PayloadRepositoryImplTest {
         exploitAsset = asset,
         kmi = "android15-6.6",
     )
+
+
+    @Test
+    fun resolveTarget_selectsStandaloneCveWhenOnly98260ProfileExists() = runBlocking {
+        val standalone = BundledProfileDto(
+            profileId = "kodiak-CP4A.261205.008.A2",
+            codename = "kodiak",
+            kernelRelease = "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k",
+            buildDisplay = "CP4A.261205.008.A2/B2",
+            exploitAsset = "exploits98260/libtimer_pixel11.so",
+            kmi = "android16-6.12",
+            cve = "CVE-2026-98260",
+            payloadKind = PayloadKind.STANDALONE,
+        )
+        val repo = repositoryWith(listOf(standalone))
+        val snapshot = DeviceSnapshot(
+            kernelRelease = "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k",
+            kernelVersion = "Linux version 6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k",
+            buildDisplay = "CP4A.261205.008.B2",
+            sdkVersion = 36,
+            abi = "arm64-v8a",
+            pageSize = 4096,
+            model = "Pixel 11 Pro XL",
+            device = "kodiak",
+        )
+
+        val result = repo.resolveTarget(snapshot)
+        assertTrue(result is Result.Success)
+        val profile = (result as Result.Success).data
+        assertEquals("CVE-2026-98260", profile.cve)
+        assertEquals(PayloadKind.STANDALONE, profile.payloadKind)
+    }
+
+    @Test
+    fun bundledProfileDto_defaultsToAppPayload43499() {
+        val dto = mustangProfile("CP2A.260705.006", "6.6.118-android15-8")
+        val profile = dto.toDomain()
+        assertEquals("CVE-2026-43499", profile.cve)
+        assertEquals(PayloadKind.APP_PAYLOAD, profile.payloadKind)
+    }
 
     @Test
     fun resolveTarget_prefersMatchingBuildDisplayAmongSharedKernel() = runBlocking {

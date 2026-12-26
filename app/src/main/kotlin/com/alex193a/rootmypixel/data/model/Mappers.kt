@@ -12,4 +12,6 @@ fun BundledProfileDto.toDomain(): TargetProfile = TargetProfile(
     buildDisplay = buildDisplay,
     exploitAsset = exploitAsset,
     kmi = kmi,
+    cve = cve,
+    payloadKind = payloadKind,
 )

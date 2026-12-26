@@ -266,6 +266,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 payloads.exploit.readBytes(),
                 helper.readBytes(),
                 "/data/local/tmp/exploit.log",
+                payloads.payloadKind == com.alex193a.rootmypixel.domain.model.PayloadKind.STANDALONE,
             )
 
             val startedAt = SystemClock.elapsedRealtime()

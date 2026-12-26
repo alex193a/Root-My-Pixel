@@ -4823,6 +4823,156 @@
       "buildDisplay": "CD1A.261005.003.B1",
       "exploitAsset": "exploits/yogi-CD1A.261005.003.so",
       "kmi": "android16-6.12"
+    },
+    {
+      "profileId": "husky-CP3A.261005.005",
+      "codename": "husky",
+      "kernelRelease": "6.1.162-android14-11-g9dd05ae3a1de-ab16261587",
+      "buildDisplay": "CP3A.261005.005",
+      "exploitAsset": "exploits98260/libtimer_husky.so",
+      "kmi": "android14-6.1",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "tegu-CP4A.261205.008.B2",
+      "codename": "tegu",
+      "kernelRelease": "6.1.172-android14-11-g685790ab5382-ab16614533",
+      "buildDisplay": "CP4A.261205.008.B2",
+      "exploitAsset": "exploits98260/libtimer_pixel9.so",
+      "kmi": "android14-6.1",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "tokay-CP4A.261205.008.B2",
+      "codename": "tokay",
+      "kernelRelease": "6.1.172-android14-11-g685790ab5382-ab16614533",
+      "buildDisplay": "CP4A.261205.008.B2",
+      "exploitAsset": "exploits98260/libtimer_pixel9.so",
+      "kmi": "android14-6.1",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "caiman-CP4A.261205.008.B2",
+      "codename": "caiman",
+      "kernelRelease": "6.1.172-android14-11-g685790ab5382-ab16614533",
+      "buildDisplay": "CP4A.261205.008.B2",
+      "exploitAsset": "exploits98260/libtimer_pixel9.so",
+      "kmi": "android14-6.1",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "komodo-CP4A.261205.008.B2",
+      "codename": "komodo",
+      "kernelRelease": "6.1.172-android14-11-g685790ab5382-ab16614533",
+      "buildDisplay": "CP4A.261205.008.B2",
+      "exploitAsset": "exploits98260/libtimer_pixel9.so",
+      "kmi": "android14-6.1",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "comet-CP4A.261205.008.B2",
+      "codename": "comet",
+      "kernelRelease": "6.1.172-android14-11-g685790ab5382-ab16614533",
+      "buildDisplay": "CP4A.261205.008.B2",
+      "exploitAsset": "exploits98260/libtimer_pixel9.so",
+      "kmi": "android14-6.1",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "stallion-CP4A.261205.008.B4",
+      "codename": "stallion",
+      "kernelRelease": "6.1.172-android14-11-g7275f8d02a81-ab16585500",
+      "buildDisplay": "CP4A.261205.008.B4",
+      "exploitAsset": "exploits98260/libtimer_stallion.so",
+      "kmi": "android14-6.1",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "frankel-CP4A.261205.008.B3",
+      "codename": "frankel",
+      "kernelRelease": "6.12.81-android16-6-ge0dafbce8d5c-ab16588451-4k",
+      "buildDisplay": "CP4A.261205.008.B3",
+      "exploitAsset": "exploits98260/libtimer_pixel10.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "blazer-CP4A.261205.008.B3",
+      "codename": "blazer",
+      "kernelRelease": "6.12.81-android16-6-ge0dafbce8d5c-ab16588451-4k",
+      "buildDisplay": "CP4A.261205.008.B3",
+      "exploitAsset": "exploits98260/libtimer_pixel10.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "mustang-CP4A.261205.008.B3",
+      "codename": "mustang",
+      "kernelRelease": "6.12.81-android16-6-ge0dafbce8d5c-ab16588451-4k",
+      "buildDisplay": "CP4A.261205.008.B3",
+      "exploitAsset": "exploits98260/libtimer_pixel10.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "rango-CP4A.261205.008.B3",
+      "codename": "rango",
+      "kernelRelease": "6.12.81-android16-6-ge0dafbce8d5c-ab16588451-4k",
+      "buildDisplay": "CP4A.261205.008.B3",
+      "exploitAsset": "exploits98260/libtimer_pixel10.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "cubs-CP4A.261205.008.A2",
+      "codename": "cubs",
+      "kernelRelease": "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k",
+      "buildDisplay": "CP4A.261205.008.A2/B2",
+      "exploitAsset": "exploits98260/libtimer_pixel11.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "grizzly-CP4A.261205.008.A2",
+      "codename": "grizzly",
+      "kernelRelease": "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k",
+      "buildDisplay": "CP4A.261205.008.A2/B2",
+      "exploitAsset": "exploits98260/libtimer_pixel11.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "kodiak-CP4A.261205.008.A2",
+      "codename": "kodiak",
+      "kernelRelease": "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k",
+      "buildDisplay": "CP4A.261205.008.A2/B2",
+      "exploitAsset": "exploits98260/libtimer_pixel11.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
+    },
+    {
+      "profileId": "yogi-CP4A.261205.008.A2",
+      "codename": "yogi",
+      "kernelRelease": "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k",
+      "buildDisplay": "CP4A.261205.008.A2/B2",
+      "exploitAsset": "exploits98260/libtimer_pixel11.so",
+      "kmi": "android16-6.12",
+      "cve": "CVE-2026-98260",
+      "payloadKind": "standalone"
     }
   ]
 }
