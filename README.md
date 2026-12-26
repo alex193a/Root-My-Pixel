@@ -1,6 +1,23 @@
 # Root My Pixel
 
-**Root My Pixel** is an Android application designed to automate root access on **Google Pixel** devices leveraging the **NebuSec IonStack** exploit (CVE-2026-43499) and integrating **ReSukiSU / KernelSU**.
+**Root My Pixel** is an Android application designed to automate root access on **Google Pixel** devices leveraging the **NebuSec IonStack** exploit (CVE-2026-43499) and **CVE-2026-98260** standalone timer payloads adapted from **[alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer)**, and integrating **ReSukiSU / KernelSU**.
+
+---
+
+## CVE-2026-98260 standalone payloads (CP4A.261205 builds)
+
+For builds where CVE-2026-43499 is already patched, Root My Pixel also ships standalone CVE-2026-98260 payloads. They are static executables derived from [alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer), executed by the native helper through `--run-standalone`; the root worker installs the embedded `su` daemon and the app then continues with the normal ReSukiSU late-load flow.
+
+| Devices | Codename(s) | Build | Kernel | Payload asset | Status |
+|---|---|---|---|---|---|
+| Pixel 8 Pro | `husky` | `CP3A.261005.005` | `6.1.162-android14-11-g9dd05ae3a1de-ab16261587` | `exploits98260/libtimer_husky.so` | device-tested |
+| Pixel 9a | `tegu` | `CP4A.261205.008.B2` | `6.1.172-android14-11-g685790ab5382-ab16614533` | `exploits98260/libtimer_pixel9.so` | device-tested |
+| Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold | `tokay` / `caiman` / `komodo` / `comet` | `CP4A.261205.008.B2` | `6.1.172-android14-11-g685790ab5382-ab16614533` | `exploits98260/libtimer_pixel9.so` | device-tested |
+| Pixel 10a | `stallion` | `CP4A.261205.008.B4` | `6.1.172-android14-11-g7275f8d02a81-ab16585500` | `exploits98260/libtimer_stallion.so` | kernel-image verified |
+| Pixel 10 / 10 Pro / 10 Pro XL / 10 Pro Fold | `frankel` / `blazer` / `mustang` / `rango` | `CP4A.261205.008.B3` | `6.12.81-android16-6-ge0dafbce8d5c-ab16588451-4k` | `exploits98260/libtimer_pixel10.so` | device-tested (Pixel 10) |
+| Pixel 11 / 11 Pro / 11 Pro XL / 11 Pro Fold | `cubs` / `grizzly` / `kodiak` / `yogi` | `CP4A.261205.008.A2` / `.B2` | `6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k` | `exploits98260/libtimer_pixel11.so` | device-tested (Pixel 11 Pro XL) |
+
+The Pixel 11 payload supports the order-0 `posix_timers_cache` slab layout used by that kernel, while the legacy CVE-2026-43499 payload path remains unchanged for all previously supported profiles. Profiles carry `cve` and `payloadKind` fields in `assets/profiles.json`.
 
 ---
 
@@ -19,8 +36,8 @@ Root My Pixel lets you *temporarily* gain root access with ReSukiSU in just one 
    - A managed `ExploitService` is bound via Binder IPC to stream exploit execution logs to the UI in real time.
 
 3. **Exploit Payload Extraction & Execution**
-   - Precompiled binary payloads (`.so`) corresponding to each supported build and the native helper tool (`libcve43499root.so`) are extracted from APK assets to `/data/local/tmp`.
-   - The IonStack exploit (CVE-2026-43499) is executed to establish a local root daemon socket (`temp_su.sock`), acquiring full `root` privileges.
+   - Precompiled binary payloads (`.so` for CVE-2026-43499, standalone executables for CVE-2026-98260) corresponding to each supported build and the native helper tool (`libcve43499root.so`) are extracted from APK assets to `/data/local/tmp`.
+   - The IonStack exploit (CVE-2026-43499) or a CVE-2026-98260 standalone timer payload is executed to establish a local root daemon socket (`temp_su.sock`), acquiring full `root` privileges.
 
 4. **KernelSU / ReSukiSU Integration**
    - Staging of the `ksud` binary matching the device's Kernel Module Interface (KMI, e.g., `android15-6.6`).
@@ -1663,5 +1680,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ## Credits
 
 - Exploit: [NebuSec IonStack](https://github.com/NebuSec/CyberMeowfia)
+- CVE-2026-98260 timer payloads: [alex193a/Pixel-Timer](https://github.com/alex193a/Pixel-Timer)
 - App architecture: Inspired and adapted from [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy)
 - ReSukiSU (https://github.com/ReSukiSU/ReSukiSU)
