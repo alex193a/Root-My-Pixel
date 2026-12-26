@@ -15,7 +15,7 @@
     <string name="missing_manager_description">You need the KernelSU Next Manager app to manage root permissions</string>
 
     <!-- Actions -->
-    <string name="action_install">Install KernelSU Next</string>
+    <string name="action_install">Root Now</string>
     <string name="action_reinstall">Reinstall KernelSU Next</string>
     <string name="action_unroot">Unroot &amp; Reboot</string>
     <string name="action_retry">Retry</string>

@@ -293,7 +293,7 @@ private fun MainScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Action button: Unroot & Reboot when installed, Install when ready
+            // Action button: Unroot & Reboot when installed, Root Now when ready
             if (state.phase == InstallPhase.Installed) {
                 Button(
                     onClick = { showUnrootDialog = true },

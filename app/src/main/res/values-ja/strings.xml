@@ -25,7 +25,7 @@
     <string name="missing_manager_description">root 権限の許可を管理するには KernelSU Next Manager アプリが必要です</string>
 
     <!-- Actions -->
-    <string name="action_install">KernelSU Next をインストール</string>
+    <string name="action_install">Root Now</string>
     <string name="action_reinstall">KernelSU Next を再インストール</string>
     <string name="action_unroot">root 権限を削除して再起動</string>
     <string name="action_retry">再試行</string>

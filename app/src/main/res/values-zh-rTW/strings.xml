@@ -15,7 +15,7 @@
     <string name="missing_manager_description">您需要 KernelSU Next Manager 應用程式來管理 root 權限</string>
 
     <!-- Actions -->
-    <string name="action_install">安裝 KernelSU Next</string>
+    <string name="action_install">Root Now</string>
     <string name="action_reinstall">重新安裝 KernelSU Next</string>
     <string name="action_unroot">清除 Root 並重開機</string>
     <string name="action_retry">重試</string>
