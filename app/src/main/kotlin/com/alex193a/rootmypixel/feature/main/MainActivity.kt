@@ -39,6 +39,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -70,6 +71,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alex193a.rootmypixel.R
 import com.alex193a.rootmypixel.domain.model.InstallPhase
 import com.alex193a.rootmypixel.domain.model.InstallUiState
+import com.alex193a.rootmypixel.domain.model.TargetProfile
 import com.alex193a.rootmypixel.ui.components.UnrootIncompleteSheet
 import com.alex193a.rootmypixel.ui.theme.RootMyPixelTheme
 
@@ -86,6 +88,8 @@ class MainActivity : ComponentActivity() {
             val shizukuAvailable by installViewModel.shizukuAvailable.collectAsStateWithLifecycle()
             val reSukiSuInstalled by installViewModel.reSukiSuInstalled.collectAsStateWithLifecycle()
             val uptimeExceeded by installViewModel.uptimeExceeded.collectAsStateWithLifecycle()
+            val candidates by installViewModel.candidates.collectAsStateWithLifecycle()
+            val selectedProfileId by installViewModel.selectedProfileId.collectAsStateWithLifecycle()
 
             RootMyPixelTheme {
                 MainScreen(
@@ -93,6 +97,9 @@ class MainActivity : ComponentActivity() {
                     shizukuAvailable = shizukuAvailable,
                     reSukiSuInstalled = reSukiSuInstalled,
                     uptimeExceeded = uptimeExceeded,
+                    cveCandidates = candidates,
+                    selectedProfileId = selectedProfileId,
+                    onSelectCve = installViewModel::selectCve,
                     onRefresh = { installViewModel.refresh() },
                     onInstall = { installViewModel.install() },
                     onUnroot = { installViewModel.unrootAndReboot() },
@@ -117,6 +124,9 @@ private fun MainScreen(
     shizukuAvailable: Boolean,
     reSukiSuInstalled: Boolean,
     uptimeExceeded: Boolean,
+    cveCandidates: List<TargetProfile>,
+    selectedProfileId: String?,
+    onSelectCve: (String) -> Unit,
     onRefresh: () -> Unit,
     onInstall: () -> Unit,
     onUnroot: () -> Unit,
@@ -291,6 +301,15 @@ private fun MainScreen(
                 }
             }
 
+            if (cveCandidates.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(12.dp))
+                CveSelectorCard(
+                    candidates = cveCandidates,
+                    selectedProfileId = selectedProfileId,
+                    onSelectCve = onSelectCve,
+                )
+            }
+
             Spacer(modifier = Modifier.height(20.dp))
 
             // Action button: Unroot & Reboot when installed, Root Now when ready
@@ -367,6 +386,53 @@ private fun MainScreen(
                     fontFamily = FontFamily.Monospace,
                     fontSize = 11.sp,
                     lineHeight = 15.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CveSelectorCard(
+    candidates: List<TargetProfile>,
+    selectedProfileId: String?,
+    onSelectCve: (String) -> Unit,
+) {
+    val options = candidates.map { it.cve }.distinct()
+    val enabled = options.size > 1
+    val selectedProfile = candidates.firstOrNull { it.profileId == selectedProfileId }
+    val selectedCve = selectedProfile?.cve ?: options.firstOrNull()
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = stringResource(R.string.cve_selector_title),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                options.forEach { cve ->
+                    FilterChip(
+                        selected = cve == selectedCve,
+                        onClick = { onSelectCve(cve) },
+                        enabled = enabled,
+                        label = { Text(cve) },
+                    )
+                }
+            }
+            if (!enabled) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = selectedProfile?.let { "${it.profileId} · ${it.kernelRelease}" }
+                        ?: candidates.first().kernelRelease,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

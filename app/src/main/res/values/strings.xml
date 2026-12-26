@@ -16,6 +16,7 @@
 
     <!-- Actions -->
     <string name="action_install">Root Now</string>
+    <string name="cve_selector_title">Exploit (CVE)</string>
     <string name="action_reinstall">Reinstall KernelSU Next</string>
     <string name="action_unroot">Unroot &amp; Reboot</string>
     <string name="action_retry">Retry</string>

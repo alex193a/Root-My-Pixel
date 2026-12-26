@@ -17,4 +17,8 @@ class ResolveTargetUseCase(private val repository: PayloadRepository) {
     suspend operator fun invoke(profileId: String): Result<TargetProfile, PayloadError> {
         return repository.resolveTarget(profileId)
     }
+
+    suspend fun candidates(snapshot: DeviceSnapshot): Result<List<TargetProfile>, PayloadError> {
+        return repository.resolveCandidates(snapshot)
+    }
 }

@@ -25,42 +25,58 @@ class PayloadRepositoryImpl(
     override suspend fun resolveTarget(
         snapshot: DeviceSnapshot,
     ): Result<TargetProfile, PayloadError> {
+        return when (val result = resolveCandidates(snapshot)) {
+            is Result.Error -> result
+            is Result.Success -> {
+                val match = result.data.firstOrNull()
+                if (match != null) Result.Success(match)
+                else Result.Error(
+                    PayloadError.UnsupportedError(
+                        "No profile for ${snapshot.device.trim()} / ${snapshot.kernelRelease.trim()}"
+                    )
+                )
+            }
+        }
+    }
+
+    override suspend fun resolveCandidates(
+        snapshot: DeviceSnapshot,
+    ): Result<List<TargetProfile>, PayloadError> {
         return when (val result = loadCachedProfiles()) {
             is Result.Error -> result
             is Result.Success -> {
                 val profiles = result.data
-
                 val targetCodename = snapshot.device.trim()
                 val targetKernelRel = snapshot.kernelRelease.trim()
                 val targetBuild = snapshot.buildDisplay.trim()
-
                 val candidates = profiles.filter { profile ->
                     targetCodename.isNotEmpty() &&
                         profile.codename.equals(targetCodename, ignoreCase = true)
                 }
 
                 // Several builds can ship the same GKI kernel (and therefore the
-                // same payload), so prefer the profile whose buildDisplay matches
-                // what the device actually reports.
-                val buildMatch = candidates.firstOrNull { profile ->
+                // same payload), so prefer profiles whose buildDisplay matches
+                // what the device actually reports. If multiple CVEs are offered
+                // for that build they are all returned for the UI selector.
+                val buildMatches = candidates.filter { profile ->
                     targetBuild.isNotEmpty() &&
                         profile.buildDisplay.equals(targetBuild, ignoreCase = true)
                 }
-
-                // Otherwise fall back to the most specific kernel release:
-                // full release strings (with git revision and CI id) beat the
-                // stable prefixes used by the older entries.
-                val kernelMatch = candidates
+                val kernelMatches = candidates
                     .filter { profile ->
                         targetKernelRel == profile.kernelRelease ||
                             targetKernelRel.startsWith("${profile.kernelRelease}-")
                     }
-                    .maxByOrNull { it.kernelRelease.length }
-
-                val match = buildMatch ?: kernelMatch
-
-                if (match != null) {
-                    Result.Success(match)
+                val matched = when {
+                    buildMatches.isNotEmpty() -> buildMatches
+                    kernelMatches.isNotEmpty() -> {
+                        val bestLength = kernelMatches.maxOf { it.kernelRelease.length }
+                        kernelMatches.filter { it.kernelRelease.length == bestLength }
+                    }
+                    else -> emptyList()
+                }
+                if (matched.isNotEmpty()) {
+                    Result.Success(matched)
                 } else {
                     Result.Error(
                         PayloadError.UnsupportedError(

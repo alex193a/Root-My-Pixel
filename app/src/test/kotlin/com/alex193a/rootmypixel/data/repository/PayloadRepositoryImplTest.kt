@@ -191,6 +191,43 @@ class PayloadRepositoryImplTest {
     }
 
     @Test
+    fun resolveCandidates_returnsAllCvesForSameBuildAndKernel() = runBlocking {
+        val kernel = "6.12.81-android16-6-gda51e9e59a3c-ab16583845-4k"
+        val base = BundledProfileDto(
+            profileId = "kodiak-CP4A.261205.008.A2",
+            codename = "kodiak",
+            kernelRelease = kernel,
+            buildDisplay = "CP4A.261205.008.A2/B2",
+            exploitAsset = "exploits98260/libtimer_pixel11.so",
+            kmi = "android16-6.12",
+            cve = "CVE-2026-98260",
+            payloadKind = PayloadKind.STANDALONE,
+        )
+        val alt = base.copy(
+            profileId = "kodiak-CP4A.261205.008.A2-alt",
+            exploitAsset = "exploits/alt.so",
+            cve = "CVE-2026-99999",
+            payloadKind = PayloadKind.APP_PAYLOAD,
+        )
+        val repo = repositoryWith(listOf(base, alt))
+        val snapshot = DeviceSnapshot(
+            kernelRelease = kernel,
+            kernelVersion = "Linux version $kernel",
+            buildDisplay = "CP4A.261205.008.A2/B2",
+            sdkVersion = 36,
+            abi = "arm64-v8a",
+            pageSize = 4096,
+            model = "Pixel 11 Pro XL",
+            device = "kodiak",
+        )
+
+        val result = repo.resolveCandidates(snapshot)
+        assertTrue(result is Result.Success)
+        val candidates = (result as Result.Success).data
+        assertEquals(listOf("CVE-2026-98260", "CVE-2026-99999"), candidates.map { it.cve })
+    }
+
+    @Test
     fun resolveTarget_prefersMatchingBuildDisplayAmongSharedKernel() = runBlocking {
         val shared = "6.6.118-android15-8-g53e6e091166e-ab15266607-4k"
         val repo = repositoryWith(

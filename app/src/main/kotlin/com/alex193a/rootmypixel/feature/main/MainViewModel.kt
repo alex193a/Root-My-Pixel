@@ -13,6 +13,7 @@ import com.alex193a.rootmypixel.R
 import com.alex193a.rootmypixel.core.Result
 import com.alex193a.rootmypixel.domain.model.InstallPhase
 import com.alex193a.rootmypixel.domain.model.InstallUiState
+import com.alex193a.rootmypixel.domain.model.TargetProfile
 import com.alex193a.rootmypixel.domain.model.UnrootWarningUi
 import com.alex193a.rootmypixel.domain.usecase.ResolveTargetUseCase
 import com.alex193a.rootmypixel.feature.install.InstallActivity
@@ -46,12 +47,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val mutableShizukuAvailable = MutableStateFlow(false)
     private val mutableReSukiSuInstalled = MutableStateFlow(false)
     private val mutableUptimeExceeded = MutableStateFlow(false)
+    private val mutableCandidates = MutableStateFlow<List<TargetProfile>>(emptyList())
+    private val mutableSelectedProfileId = MutableStateFlow<String?>(null)
     private var refreshJob: Job? = null
 
     val state: StateFlow<InstallUiState> = mutableState.asStateFlow()
     val shizukuAvailable: StateFlow<Boolean> = mutableShizukuAvailable.asStateFlow()
     val reSukiSuInstalled: StateFlow<Boolean> = mutableReSukiSuInstalled.asStateFlow()
     val uptimeExceeded: StateFlow<Boolean> = mutableUptimeExceeded.asStateFlow()
+    val candidates: StateFlow<List<TargetProfile>> = mutableCandidates.asStateFlow()
+    val selectedProfileId: StateFlow<String?> = mutableSelectedProfileId.asStateFlow()
 
 
     private val shizukuPermissionHandler = Handler(Looper.getMainLooper())
@@ -145,16 +150,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 val deviceInfo = NativeProbe.readDeviceSnapshot()
 
-                when (val result = resolveTargetUseCase(deviceInfo.toSnapshot())) {
+                when (val result = resolveTargetUseCase.candidates(deviceInfo.toSnapshot())) {
                     is Result.Success -> {
-                        val profile = result.data
+                        val options = result.data
+                        val previous = mutableSelectedProfileId.value
+                        val selected = options.firstOrNull { it.profileId == previous }
+                            ?: options.first()
+                        mutableCandidates.value = options
+                        mutableSelectedProfileId.value = selected.profileId
                         mutableState.value = InstallUiState(
                             phase = InstallPhase.Ready,
                             message = app.getString(R.string.status_not_installed),
                             probeOutput = probe,
                             log = buildString {
                                 appendLine(probe)
-                                appendLine("Matched profile: ${profile.profileId}")
+                                appendLine("Matched profile: ${selected.profileId}")
+                                appendLine("CVE: ${selected.cve} (${selected.payloadKind})")
                                 appendLine("Device: ${deviceInfo.model} (${deviceInfo.device})")
                                 appendLine("Kernel: ${deviceInfo.kernelRelease}")
                                 appendLine("Build: ${deviceInfo.buildDisplay}")
@@ -182,9 +193,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun selectCve(cve: String) {
+        val selected = mutableCandidates.value.firstOrNull { it.cve == cve } ?: return
+        mutableSelectedProfileId.value = selected.profileId
+        mutableState.update { current ->
+            current.copy(log = current.log.lineSequence()
+                .filterNot { it.startsWith("Selected profile:") || it.startsWith("Matched profile:") || it.startsWith("CVE:") }
+                .joinToString("\n") + "\nMatched profile: ${selected.profileId}\nCVE: ${selected.cve} (${selected.payloadKind})")
+        }
+    }
+
     fun install() {
         val intent = Intent(app, InstallActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            mutableSelectedProfileId.value?.let { putExtra(InstallActivity.EXTRA_PROFILE_ID, it) }
         }
         app.startActivity(intent)
     }

@@ -17,6 +17,19 @@ interface PayloadRepository {
     suspend fun resolveTarget(snapshot: DeviceSnapshot): Result<TargetProfile, PayloadError>
 
     /**
+     * Resolve every compatible profile for the given snapshot, e.g. one entry
+     * per available CVE for the same device/build.
+     */
+    suspend fun resolveCandidates(
+        snapshot: DeviceSnapshot,
+    ): Result<List<TargetProfile>, PayloadError> {
+        return when (val result = resolveTarget(snapshot)) {
+            is Result.Success -> Result.Success(listOf(result.data))
+            is Result.Error -> result
+        }
+    }
+
+    /**
      * Resolve a specific profile by ID (manual selection).
      */
     suspend fun resolveTarget(profileId: String): Result<TargetProfile, PayloadError>
