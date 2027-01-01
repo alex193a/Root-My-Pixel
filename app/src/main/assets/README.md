@@ -17,7 +17,11 @@ make TARGET=frankel-CP2A.260605.012 ANDROID_NDK_HOME=...
 The output `cve-2026-43499-app.release.so` goes into `app/src/main/assets/exploits/<target>.so`.
 
 ### ksud/ksud
-The ReSukiSU late-load binary, downloaded from official ReSukiSU releases.
+The ReSukiSU (now BakaSU) late-load binary, downloaded from official BakaSU releases.
+
+'ksud' binary pulled from [BakaSU](https://github.com/Baka-SU/BakaSU)'s latest [workflow](https://github.com/Baka-SU/BakaSU/actions/runs/52921206547#artifacts) by ([@luyanci](https://github.com/luyanci))
+
+ksud: `sha256:7c3cf66b1ce50c382e24d0f7d83d91ab85d9be7ab009b6150fe75cfc61183041`
 
 One binary covers every KMI. It embeds a `kernelsu.ko` per KMI (`android12-5.10`
 through `android16-6.12`) and selects between them from the `--kmi` it is passed
